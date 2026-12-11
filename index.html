@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>As Above, So Below: An Occult Songbook — Double LP</title>
-  <meta name="description" content="30 master tracks of rootsy weirdcore hip-hop by O'Shibboleth. Appalachian clawhammer banjo meets Paul's Boutique boom-bap breakbeats, The Archivist late-night radio fact cards, and hand-stitched Whitman sampler lyrics." />
+  <meta name="description" content="30 master tracks of rootsy weirdcore hip-hop by O'Shibboleth. Appalachian clawhammer banjo meets Paul's Boutique boom-bap breakbeats, historical liner notes, 12 cover editions, and hand-stitched Whitman sampler lyrics." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,800;1,400;1,600&family=Syncopate:wght@400;700;800&family=VT323&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
@@ -913,25 +913,28 @@
           <div class="album-subheadline">An Occult Songbook — Double LP in Six Volumes (30 Master Tracks)</div>
           
           <div class="album-badges">
-            <span class="badge-pill">📻 99.3 FM CAR SPEAKER</span>
             <span class="badge-pill">🎻 APPALACHIAN CLAWHAMMER</span>
             <span class="badge-pill">💥 PAUL'S BOUTIQUE BOOM-BAP</span>
-            <span class="badge-pill">📜 THE ARCHIVIST FACT CARDS</span>
+            <span class="badge-pill">📜 HISTORICAL LINER NOTES</span>
             <span class="badge-pill">🧵 WHITMAN SAMPLER LYRICS</span>
+            <span class="badge-pill">🎨 12 COVER EDITIONS</span>
           </div>
 
           <p class="album-blurb">
-            A late-night country weirdcore expedition from somewhere between an Appalachian holler and the Pleroma.
+            A late-night country weirdcore expedition from an Appalachian holler to Pasadena, Cairo, Mortlake, Carcosa, and the Campo de' Fiori.
             Old-time banjo chopped breaks meet JATO rocket fuel, Jack Parsons in Pasadena, Crowley’s winter in Hastings,
-            the Maria Orsic shortwave signal from Carcosa, and the Emerald Tablet closer.
+            the Maria Orsic shortwave signal, and the Emerald Tablet closer.
           </p>
         </div>
 
         <div style="display:flex; flex-wrap:wrap; gap:10px;">
-          <a href="./As%20Above,%20So%20Below%20An%20Occult%20Songbook.pdf" download class="suite-nav-btn" style="background:#FF6B00; color:#000; font-weight:800; border:none; padding:8px 14px;">
-            📥 DOWNLOAD MASTER BOOK (PDF)
+          <button onclick="openDownloadModal()" class="suite-nav-btn" style="background:linear-gradient(90deg, #FF6B00, #FFD700); color:#000; font-weight:800; border:none; padding:9px 16px; box-shadow:0 0 14px rgba(255,107,0,0.4);">
+            📦 DOWNLOAD FULL ALBUM (ZIP)
+          </button>
+          <a href="./As%20Above,%20So%20Below%20An%20Occult%20Songbook.pdf" download class="suite-nav-btn" style="background:rgba(255,107,0,0.18); border-color:#FF6B00; color:#FFD700; font-weight:700; padding:8px 14px;">
+            📥 BOOKLET &amp; LYRICS (PDF)
           </a>
-          <button onclick="playRandomTrack()" class="suite-nav-btn" style="background:rgba(255,215,0,0.15); border-color:#FFD700; color:#FFD700;">
+          <button onclick="playRandomTrack()" class="suite-nav-btn" style="background:rgba(255,215,0,0.12); border-color:#FFD700; color:#FFD700;">
             🎲 RANDOM TRACK
           </button>
           <a href="https://buymeacoffee.com/magicstatic/" target="_blank" rel="noopener noreferrer" class="suite-nav-btn" style="color:#fbbf24;">
@@ -945,17 +948,20 @@
     <section class="master-player-console">
       <div class="now-playing-row">
         <div class="now-playing-info">
-          <div class="now-playing-label" id="player-track-label">TUNED TO 99.3 FM // TRACK 01 OF 30</div>
+          <div class="now-playing-label" id="player-track-label">SIDE A // TRACK 01 OF 30</div>
           <div class="now-playing-title" id="player-track-title">01. Babalon Working Blues</div>
           <div class="now-playing-sub" id="player-track-sub">Jack Parsons & the JPL Moonchild · O'Shibboleth</div>
         </div>
-        <div style="text-align:right;">
-          <button onclick="openCurrentFactCard()" class="action-btn" style="border-color:#FFD700; color:#FFD700; margin-bottom:4px;">
-            📜 FACT CARD
+        <div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:flex-end;">
+          <button onclick="openCurrentFactCard()" class="action-btn" style="border-color:#FFD700; color:#FFD700;">
+            📜 LINER NOTES
           </button>
           <button onclick="openCurrentLyrics()" class="action-btn" style="border-color:#00E5FF; color:#00E5FF;">
             🧵 LYRICS
           </button>
+          <a id="player-download-mp3" href="./30_master_tracks_mp3/01%20-%20Babalon%20Working%20Blues.mp3" download class="action-btn" style="border-color:#34D399; color:#34D399; text-decoration:none;" title="Download current track MP3">
+            ⬇ MP3
+          </a>
         </div>
       </div>
 
@@ -1008,13 +1014,13 @@
 
   </div>
 
-  <!-- Modal: Archivist Fact Card & Radio Dossier -->
+  <!-- Modal: Historical Liner Notes -->
   <div class="modal-overlay" id="fact-modal" onclick="if(event.target===this)closeModal('fact-modal')">
     <div class="modal-dialog">
       <button class="modal-close" onclick="closeModal('fact-modal')">✕</button>
       
       <div style="font-size:10px; font-family:'Syncopate',sans-serif; color:#00E5FF; letter-spacing:2px; margin-bottom:4px;" id="modal-fact-kicker">
-        THE ARCHIVIST // RADIO FACT CARD
+        LINER NOTES // HISTORICAL DOSSIER
       </div>
       <h2 style="font-family:'Cinzel',serif; font-size:22px; color:#FFD700; margin-bottom:4px;" id="modal-fact-title">
         01. Babalon Working Blues
@@ -1023,17 +1029,14 @@
         Pasadena, California, 1940s–1952
       </div>
 
-      <div class="fact-section-title">Solid Documented Facts</div>
+      <div class="fact-section-title">Documented History</div>
       <div id="modal-fact-solid"></div>
 
-      <div class="fact-section-title">Legend & Disputed History</div>
+      <div class="fact-section-title">Legend &amp; Folklore</div>
       <div id="modal-fact-legend"></div>
 
-      <div class="fact-section-title">The Archivist's One-Line Teaser</div>
+      <div class="fact-section-title">Album Note</div>
       <p style="font-size:12px; font-style:italic; color:#CBD5E1; padding:8px; background:rgba(255,255,255,0.03); border-left:3px solid #FF6B00; margin-top:4px;" id="modal-fact-teaser"></p>
-
-      <div class="fact-section-title" id="modal-fact-trans-title">Transmission Error</div>
-      <p style="font-size:11px; color:#F87171; font-family:'Space Mono',monospace;" id="modal-fact-trans"></p>
     </div>
   </div>
 
@@ -1042,13 +1045,19 @@
     <div class="modal-dialog" style="max-width:700px;">
       <button class="modal-close" onclick="closeModal('lyrics-modal')">✕</button>
 
-      <div class="sampler-x-border">× × × ✦ ❖ ✦ ✚ · WHITMAN SAMPLER FOLK LINER · ✚ ✦ ❖ ✦ ✚ × × ×</div>
+      <div class="sampler-x-border">× × × ✦ ❖ ✦ ✚ · WHITMAN SAMPLER LYRIC SHEET · ✚ ✦ ❖ ✦ ✚ × × ×</div>
       
       <h2 style="font-family:'Playfair Display',serif; font-size:24px; color:#FFD700; text-align:center; margin-bottom:4px;" id="modal-lyric-title">
         01. Babalon Working Blues
       </h2>
       <div style="text-align:center; font-size:11px; color:#AAA; font-style:italic; margin-bottom:12px;" id="modal-lyric-sub">
         Old-time country rap, Paul's Boutique sampling aesthetic, banjo chopped breaks
+      </div>
+
+      <div style="text-align:center; margin-bottom:10px;">
+        <button onclick="downloadCurrentLyricTxt()" class="action-btn" style="border-color:#34D399; color:#34D399;">
+          ⬇ Download Lyric Sheet (.txt)
+        </button>
       </div>
 
       <div class="sampler-lyric-box">
@@ -1058,6 +1067,81 @@
       </div>
 
       <div class="sampler-x-border">× × × ✦ ❖ ✦ ✚ · AS ABOVE, SO BELOW · ✚ ✦ ❖ ✦ ✚ × × ×</div>
+    </div>
+  </div>
+
+  <!-- Modal: Full Album Download Center -->
+  <div class="modal-overlay" id="download-modal" onclick="if(event.target===this)closeModal('download-modal')">
+    <div class="modal-dialog" style="max-width:720px;">
+      <button class="modal-close" onclick="closeModal('download-modal')">✕</button>
+
+      <div style="font-size:10px; font-family:'Syncopate',sans-serif; color:#00E5FF; letter-spacing:2px; margin-bottom:4px;">
+        COLLECTORS' DIGITAL ARCHIVE // O'SHIBBOLETH
+      </div>
+      <h2 style="font-family:'Cinzel',serif; font-size:24px; color:#FFD700; margin-bottom:6px;">
+        Download As Above, So Below
+      </h2>
+      <p style="font-size:12px; color:#CBD5E1; line-height:1.55; margin-bottom:16px;">
+        Grab the complete offline album package — all 30 master MP3 tracks, all 12 alternate cover art editions, full Whitman sampler lyric sheets (individual + complete songbook), and official historical liner notes (PDF, offline HTML booklet, and Markdown).
+      </p>
+
+      <!-- Progress Status Box -->
+      <div id="dl-progress-box" style="display:none; background:rgba(0,0,0,0.45); border:1px solid rgba(255,107,0,0.5); border-radius:8px; padding:12px 14px; margin-bottom:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+          <span id="dl-progress-text" style="font-size:11px; color:#FFD700; font-weight:700;">Preparing archive...</span>
+          <button onclick="cancelAlbumDownload()" class="action-btn" style="border-color:#F87171; color:#F87171; font-size:9px;">Cancel</button>
+        </div>
+        <div style="width:100%; height:8px; background:rgba(255,255,255,0.1); border-radius:999px; overflow:hidden;">
+          <div id="dl-progress-bar" style="width:0%; height:100%; background:linear-gradient(90deg, #FF6B00, #FFD700); transition:width 0.2s ease;"></div>
+        </div>
+      </div>
+
+      <!-- Primary Download Cards -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px; margin-bottom:18px;">
+        <div style="background:rgba(255,107,0,0.1); border:1.5px solid #FF6B00; border-radius:10px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+          <div>
+            <div style="font-family:'Cinzel',serif; font-size:16px; font-weight:800; color:#FFD700; margin-bottom:4px;">📦 Complete Album Pack</div>
+            <div style="font-size:11px; color:#CBD5E1; line-height:1.5;">
+              All <strong>30 Master MP3s</strong> (~232 MB) + all <strong>13 Cover Art JPGs</strong> + <strong>PDF &amp; Offline HTML Booklet</strong> + <strong>30 Lyric Sheets</strong> + <strong>Liner Notes</strong>.
+            </div>
+          </div>
+          <button onclick="buildAndDownloadZip('full')" class="ctrl-btn ctrl-play-btn" style="width:100%; justify-content:center; font-size:12px;" id="btn-dl-full">
+            ⬇ DOWNLOAD COMPLETE ALBUM (.ZIP)
+          </button>
+        </div>
+
+        <div style="background:rgba(0,229,255,0.08); border:1px solid rgba(0,229,255,0.4); border-radius:10px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+          <div>
+            <div style="font-family:'Cinzel',serif; font-size:16px; font-weight:800; color:#00E5FF; margin-bottom:4px;">🎨 Art, Lyrics &amp; Liner Notes Pack</div>
+            <div style="font-size:11px; color:#CBD5E1; line-height:1.5;">
+              Instant download (~4.5 MB): all <strong>13 Cover Art Editions</strong> + <strong>61-Page Master PDF</strong> + <strong>Offline HTML Booklet</strong> + <strong>All 30 Lyric Sheets</strong>.
+            </div>
+          </div>
+          <button onclick="buildAndDownloadZip('companion')" class="ctrl-btn" style="width:100%; justify-content:center; border-color:#00E5FF; color:#00E5FF; font-weight:700;" id="btn-dl-companion">
+            ⬇ DOWNLOAD ART &amp; BOOKLET (.ZIP)
+          </button>
+        </div>
+      </div>
+
+      <!-- Download by Volume -->
+      <div class="fact-section-title">Download by Volume (MP3s + Covers + Lyrics + Liner Notes)</div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(195px, 1fr)); gap:8px; margin-bottom:18px;">
+        <button onclick="buildAndDownloadZip('Vol. I')" class="action-btn" style="justify-content:space-between; padding:8px 10px;"><span>Vol. I (Tracks 1–5)</span><span style="color:#FFD700;">⬇ ZIP</span></button>
+        <button onclick="buildAndDownloadZip('Vol. II')" class="action-btn" style="justify-content:space-between; padding:8px 10px;"><span>Vol. II (Tracks 6–9)</span><span style="color:#FFD700;">⬇ ZIP</span></button>
+        <button onclick="buildAndDownloadZip('Vol. III')" class="action-btn" style="justify-content:space-between; padding:8px 10px;"><span>Vol. III (Tracks 10–14)</span><span style="color:#FFD700;">⬇ ZIP</span></button>
+        <button onclick="buildAndDownloadZip('Vol. IV')" class="action-btn" style="justify-content:space-between; padding:8px 10px;"><span>Vol. IV (Tracks 15–18)</span><span style="color:#FFD700;">⬇ ZIP</span></button>
+        <button onclick="buildAndDownloadZip('Vol. V')" class="action-btn" style="justify-content:space-between; padding:8px 10px;"><span>Vol. V (Tracks 19–22)</span><span style="color:#FFD700;">⬇ ZIP</span></button>
+        <button onclick="buildAndDownloadZip('Vol. VI')" class="action-btn" style="justify-content:space-between; padding:8px 10px;"><span>Vol. VI (Tracks 23–30)</span><span style="color:#FFD700;">⬇ ZIP</span></button>
+      </div>
+
+      <!-- Direct Single-File Booklets -->
+      <div class="fact-section-title">Direct Liner Notes &amp; Songbook Files</div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <a href="./As%20Above,%20So%20Below%20An%20Occult%20Songbook.pdf" download class="action-btn" style="text-decoration:none; border-color:#FFD700; color:#FFD700;">📕 Master Booklet (.PDF)</a>
+        <a href="./Album_Booklet.html" download="As_Above_So_Below_Album_Booklet.html" class="action-btn" style="text-decoration:none; border-color:#00E5FF; color:#00E5FF;">🌐 Offline Booklet (.HTML)</a>
+        <a href="./As%20Above,%20So%20Below%20An%20Occult%20Songbook.md" download class="action-btn" style="text-decoration:none;">📝 Liner Notes (.MD)</a>
+        <a href="./As%20Above%20So%20Below%20-%20An%20Occult%20Songbook.txt" download class="action-btn" style="text-decoration:none;">🧵 Complete Lyrics (.TXT)</a>
+      </div>
     </div>
   </div>
 
@@ -1109,7 +1193,8 @@
     </div>
   </footer>
 
-  <!-- Include Tracks Data -->
+  <!-- Include JSZip (Self-Hosted) & Tracks Data -->
+  <script src="./jszip.min.js"></script>
   <script src="./tracksData.js"></script>
 
   <!-- Player and UI Logic -->
@@ -1185,9 +1270,10 @@
           </div>
           <div class="track-actions">
             <span style="font-size:10px; color:#888;">${t.side}</span>
-            <div style="display:flex; gap:6px;">
-              <button class="action-btn" onclick="openFactCard(${globalIdx})">📜 Facts</button>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="action-btn" onclick="openFactCard(${globalIdx})">📜 Notes</button>
               <button class="action-btn" onclick="openLyrics(${globalIdx})">🧵 Lyrics</button>
+              <a class="action-btn" href="${t.audioSrc}" download="${t.file}" onclick="event.stopPropagation()" style="text-decoration:none; color:#34D399; border-color:rgba(52,211,153,0.35);" title="Download ${t.file}">⬇ MP3</a>
             </div>
           </div>
         `;
@@ -1267,9 +1353,14 @@
     }
 
     function updatePlayerDisplay(t) {
-      document.getElementById('player-track-label').textContent = `TUNED TO 99.3 FM // ${t.side.toUpperCase()} · TRACK ${t.numStr} OF 30`;
+      document.getElementById('player-track-label').textContent = `${t.side.toUpperCase()} // TRACK ${t.numStr} OF 30`;
       document.getElementById('player-track-title').textContent = `${t.numStr}. ${t.title}`;
       document.getElementById('player-track-sub').textContent = `${t.subtitle || ''} · ${t.artist}`;
+      const dlLink = document.getElementById('player-download-mp3');
+      if (dlLink) {
+        dlLink.href = t.audioSrc;
+        dlLink.download = t.file;
+      }
     }
 
     // Audio Event Listeners
@@ -1311,12 +1402,12 @@
       });
     }
 
-    // Fact Card Modal
+    // Liner Notes Modal
     function openFactCard(idx) {
       const t = window.AASB_TRACKS[idx];
       if (!t) return;
 
-      document.getElementById('modal-fact-kicker').textContent = `${t.side.toUpperCase()} // TRACK ${t.numStr} ARCHIVAL FACT CARD`;
+      document.getElementById('modal-fact-kicker').textContent = `${t.side.toUpperCase()} // TRACK ${t.numStr} LINER NOTES`;
       document.getElementById('modal-fact-title').textContent = `${t.numStr}. ${t.title}`;
       document.getElementById('modal-fact-subtitle').textContent = `${t.subtitle || ''} — ${t.eraPlace}`;
 
@@ -1346,19 +1437,7 @@
         legendContainer.innerHTML = '<div class="fact-bullet">Folklore and local legends surrounding this track remain unconfirmed.</div>';
       }
 
-      document.getElementById('modal-fact-teaser').textContent = `"${t.oneLineTeaser || 'Nobody stays here.'}"`;
-
-      const transEl = document.getElementById('modal-fact-trans');
-      const transTitle = document.getElementById('modal-fact-trans-title');
-      if (t.transmissionError) {
-        transTitle.style.display = 'block';
-        transEl.style.display = 'block';
-        transEl.textContent = `Transmission Error: "${t.transmissionError}"`;
-      } else {
-        transTitle.style.display = 'none';
-        transEl.style.display = 'none';
-      }
-
+      document.getElementById('modal-fact-teaser').textContent = `"${t.oneLineTeaser || 'As above, so below.'}"`;
       document.getElementById('fact-modal').classList.add('open');
     }
 
@@ -1367,12 +1446,14 @@
     }
 
     // Lyrics Modal
+    let activeLyricsTrackIdx = 0;
     function openLyrics(idx) {
       const t = window.AASB_TRACKS[idx];
       if (!t) return;
+      activeLyricsTrackIdx = idx;
 
       document.getElementById('modal-lyric-title').textContent = `${t.numStr}. ${t.title}`;
-      document.getElementById('modal-lyric-sub').textContent = t.stylePrompt || `${t.subtitle || ''} · ${t.artist}`;
+      document.getElementById('modal-lyric-sub').textContent = t.musicalStyle || `${t.subtitle || ''} · ${t.artist}`;
       document.getElementById('modal-lyric-body').textContent = t.lyrics;
 
       document.getElementById('lyrics-modal').classList.add('open');
@@ -1380,6 +1461,202 @@
 
     function openCurrentLyrics() {
       openLyrics(currentTrackIdx);
+    }
+
+    function downloadCurrentLyricTxt() {
+      const t = window.AASB_TRACKS && window.AASB_TRACKS[activeLyricsTrackIdx];
+      if (!t) return;
+      const content = [
+        `${t.numStr}. ${t.title}`,
+        t.subtitle ? t.subtitle : '',
+        `Artist: ${t.artist} | ${t.volume} (${t.side})`,
+        t.eraPlace ? `Era & Setting: ${t.eraPlace}` : '',
+        '============================================================',
+        '',
+        t.lyrics || ''
+      ].filter((line, i) => i >= 5 || line !== '').join('\n');
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${t.numStr} - ${t.title.replace(/[<>:"/\\|?*]/g, '')} (Lyrics).txt`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    }
+
+    // ── Full Album / Companion / Volume ZIP Downloader ──
+    let activeZipAbort = null;
+    const ALL_COVERS = [
+      { path: './cover.jpg', zipName: 'cover.jpg' },
+      ...Array.from({ length: 12 }, (_, i) => {
+        const n = String(i + 1).padStart(2, '0');
+        return { path: `./covers/cover_${n}.jpg`, zipName: `covers/cover_${n}.jpg` };
+      })
+    ];
+
+    function openDownloadModal() {
+      document.getElementById('download-modal').classList.add('open');
+    }
+
+    function cancelAlbumDownload() {
+      if (activeZipAbort) {
+        activeZipAbort.abort();
+        activeZipAbort = null;
+      }
+      const box = document.getElementById('dl-progress-box');
+      if (box) box.style.display = 'none';
+    }
+
+    async function buildAndDownloadZip(mode) {
+      if (typeof JSZip === 'undefined') {
+        alert('ZIP bundler failed to load. Please refresh the page and try again.');
+        return;
+      }
+      if (activeZipAbort) {
+        activeZipAbort.abort();
+      }
+      const controller = new AbortController();
+      activeZipAbort = controller;
+
+      const box = document.getElementById('dl-progress-box');
+      const txt = document.getElementById('dl-progress-text');
+      const bar = document.getElementById('dl-progress-bar');
+      box.style.display = 'block';
+      bar.style.width = '2%';
+      txt.textContent = 'Initializing album archive...';
+
+      const setProgress = (pct, label) => {
+        bar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+        txt.textContent = label;
+      };
+
+      try {
+        const zip = new JSZip();
+        const tracks = window.AASB_TRACKS || [];
+        const includeAudio = mode !== 'companion';
+        const selectedTracks = (mode === 'full' || mode === 'companion')
+          ? tracks
+          : tracks.filter(t => t.volume.startsWith(mode));
+
+        const totalSteps = ALL_COVERS.length + 4 + (includeAudio ? selectedTracks.length : 0);
+        let completed = 0;
+
+        // 1. Add Liner Notes, PDF Booklet, Offline HTML Booklet & Complete Lyrics
+        const docs = [
+          { url: './As%20Above,%20So%20Below%20An%20Occult%20Songbook.pdf', name: 'As Above, So Below - Master Booklet & Lyrics.pdf' },
+          { url: './Album_Booklet.html', name: 'Album_Booklet.html' },
+          { url: './As%20Above,%20So%20Below%20An%20Occult%20Songbook.md', name: 'Liner_Notes.md' },
+          { url: './As%20Above%20So%20Below%20-%20An%20Occult%20Songbook.txt', name: 'Complete_Lyrics_Songbook.txt' }
+        ];
+        for (const d of docs) {
+          if (controller.signal.aborted) return;
+          setProgress((completed / totalSteps) * 85, `Packing ${d.name}...`);
+          try {
+            const resp = await fetch(d.url, { signal: controller.signal });
+            if (resp.ok) {
+              zip.file(d.name, await resp.arrayBuffer(), { compression: 'STORE' });
+            }
+          } catch (e) {
+            if (e.name === 'AbortError') return;
+          }
+          completed++;
+        }
+
+        // 2. Add Individual Per-Track Lyric Sheets
+        const lyricsFolder = zip.folder('lyrics');
+        for (const t of selectedTracks) {
+          const safeTitle = t.title.replace(/[<>:"/\\|?*]/g, '');
+          const lyricTxt = [
+            `${t.numStr}. ${t.title}`,
+            t.subtitle ? t.subtitle : '',
+            `Artist: ${t.artist} | ${t.volume} (${t.side})`,
+            t.eraPlace ? `Era & Setting: ${t.eraPlace}` : '',
+            '============================================================',
+            '',
+            t.lyrics || ''
+          ].filter((line, idx) => idx >= 5 || line !== '').join('\n');
+          lyricsFolder.file(`${t.numStr} - ${safeTitle}.txt`, lyricTxt);
+        }
+
+        // 3. Add All 13 Cover Art Editions
+        for (let i = 0; i < ALL_COVERS.length; i++) {
+          if (controller.signal.aborted) return;
+          const cov = ALL_COVERS[i];
+          setProgress((completed / totalSteps) * 85, `Packing cover art ${i + 1} of ${ALL_COVERS.length}...`);
+          try {
+            const resp = await fetch(cov.path, { signal: controller.signal });
+            if (resp.ok) {
+              zip.file(cov.zipName, await resp.arrayBuffer(), { compression: 'STORE' });
+            }
+          } catch (e) {
+            if (e.name === 'AbortError') return;
+          }
+          completed++;
+        }
+
+        // 4. Add Master MP3 Tracks (STORE compression = instant & low memory!)
+        if (includeAudio) {
+          const audioFolder = zip.folder('tracks_mp3');
+          for (let i = 0; i < selectedTracks.length; i++) {
+            if (controller.signal.aborted) return;
+            const t = selectedTracks[i];
+            setProgress((completed / totalSteps) * 85, `Fetching MP3 ${i + 1} of ${selectedTracks.length}: ${t.title}...`);
+            const resp = await fetch(t.audioSrc, { signal: controller.signal });
+            if (!resp.ok) throw new Error(`Could not fetch track ${t.numStr}: ${t.file}`);
+            const buf = await resp.arrayBuffer();
+            audioFolder.file(t.file, buf, { compression: 'STORE' });
+            completed++;
+          }
+        }
+
+        // 5. Add clean README inside the ZIP
+        zip.file('README.txt', [
+          "AS ABOVE, SO BELOW: AN OCCULT SONGBOOK",
+          "By O'Shibboleth — Double LP in Six Volumes (30 Master Tracks)",
+          "============================================================",
+          "",
+          "Included in this archive:",
+          includeAudio ? `- tracks_mp3/ (${selectedTracks.length} master MP3 tracks)` : '- (Art, Lyrics & Liner Notes Companion Edition)',
+          '- cover.jpg + covers/ (13 high-resolution cover art editions)',
+          '- As Above, So Below - Master Booklet & Lyrics.pdf (61-page printable booklet)',
+          '- Album_Booklet.html (open offline in any web browser)',
+          '- Liner_Notes.md & Complete_Lyrics_Songbook.txt',
+          `- lyrics/ (${selectedTracks.length} individual track lyric sheets)`,
+          "",
+          "Web Player: https://lordgriefo.github.io/as-above-so-below/"
+        ].join('\n'));
+
+        if (controller.signal.aborted) return;
+        setProgress(90, 'Assembling final .ZIP archive...');
+
+        const zipBlob = await zip.generateAsync(
+          { type: 'blob', compression: 'STORE' },
+          (meta) => {
+            setProgress(90 + (meta.percent * 0.1), `Building .ZIP (${Math.round(meta.percent)}%)...`);
+          }
+        );
+
+        if (controller.signal.aborted) return;
+        const zipLabel =
+          mode === 'full' ? 'As_Above_So_Below_-_O_Shibboleth_(Complete_Album).zip' :
+          mode === 'companion' ? 'As_Above_So_Below_-_Covers_Lyrics_and_Liner_Notes.zip' :
+          `As_Above_So_Below_-_${mode.replace(/[^a-zA-Z0-9]+/g, '_')}.zip`;
+
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(zipBlob);
+        a.download = zipLabel;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+
+        setProgress(100, `✅ Ready! Downloaded ${zipLabel} (${(zipBlob.size / (1024 * 1024)).toFixed(1)} MB)`);
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+        console.error('Album ZIP error:', err);
+        setProgress(0, `⚠️ Download interrupted: ${err.message || err}`);
+      } finally {
+        if (activeZipAbort === controller) activeZipAbort = null;
+      }
     }
 
     function closeModal(id) {
@@ -1391,6 +1668,7 @@
       if (e.key === 'Escape') {
         closeModal('fact-modal');
         closeModal('lyrics-modal');
+        closeModal('download-modal');
       }
     });
 
