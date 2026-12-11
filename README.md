@@ -4,7 +4,7 @@
 
 **By O'Shibboleth** · *Double LP in Six Volumes · 30 Master Tracks*
 
-> *A rootsy weirdcore expedition from an Appalachian holler to Pasadena, Cairo, Mortlake, Dornach, Carcosa, and the Campo de' Fiori — blending clawhammer banjo, dusty breakbeats, historical liner notes, and hand-stitched Whitman sampler lyric sheets.*
+> *Old-timey sampledelia & occult porch jams — dusty 78rpm crate-digging, back-porch mysticism, and ceremonial magick spanning from Pasadena to Cairo, Mortlake, Dornach, Carcosa, and the Campo de' Fiori. Complete with 12 antique grimoire covers, historical liner notes, and needlepoint-styled lyric sheets.*
 
 ### Listen & Download
 - **Interactive Web Album Player:** https://lordgriefo.github.io/as-above-so-below/
@@ -65,4 +65,4 @@
 - **12 Cover Art Editions** (`cover.jpg` + `covers/cover_01.jpg` – `cover_12.jpg`)
 - **Complete Lyric Songbook** (`As Above So Below - An Occult Songbook.txt`)
 - **Official Liner Notes** (`As Above, So Below An Occult Songbook.md` & `.pdf`)
-- **Interactive Web Album Player** (`index.html`) with Dual Themes (Drive-In Neon & Whitman Sampler), Cover Art Switcher, Per-Track Liner Notes & Lyrics, and One-Click Full Album / Companion Pack ZIP Downloader.
+- **Interactive Web Album Player** (`index.html`) styled as an illuminated antique grimoire with a 12-Cover Art Switcher, Per-Track Historical Liner Notes, Embroidered Needlepoint Lyric Sheets, and a One-Click Full Album / Companion Pack ZIP Downloader.

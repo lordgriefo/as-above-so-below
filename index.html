@@ -3,32 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>As Above, So Below: An Occult Songbook — Double LP</title>
-  <meta name="description" content="30 master tracks of rootsy weirdcore hip-hop by O'Shibboleth. Appalachian clawhammer banjo meets Paul's Boutique boom-bap breakbeats, historical liner notes, 12 cover editions, and hand-stitched Whitman sampler lyrics." />
+  <title>As Above, So Below: An Occult Songbook — By O'Shibboleth</title>
+  <meta name="description" content="30 master tracks of old-timey sampledelia and occult porch jams by O'Shibboleth. Dusty 78rpm crate-digging meets ceremonial magick, historical liner notes, 12 antique grimoire covers, and needlepoint lyric sheets." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,800;1,400;1,600&family=Syncopate:wght@400;700;800&family=VT323&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700;900&family=IM+Fell+English:ital@0;1&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* Theme 1: 1964 Interzone Drive-In */
-      --bg-drivein: #05060A;
-      --card-drivein: #0B0E18;
-      --border-drivein: rgba(255, 107, 0, 0.4);
-      --accent-drivein: #FF6B00;
-      --gold-drivein: #FFD700;
-      --cyan-drivein: #00E5FF;
-      --text-drivein: #E2E8F0;
-
-      /* Theme 2: Whitman Sampler Old Country Needlepoint */
-      --bg-sampler: #181410;
-      --cloth-sampler: #211B14;
-      --linen-light: #F6F1E5;
-      --border-sampler: #8C6239;
-      --red-thread: #C84630;
-      --green-thread: #587B51;
-      --gold-thread: #E0A838;
-      --blue-thread: #456A8F;
-      --bone-thread: #F5EFE0;
+      --wood-dark: #090807;
+      --indigo-deep: #0b111c;
+      --indigo-leather: #111a29;
+      --indigo-panel: #152033;
+      --saddle-spine: #2a1d13;
+      --saddle-dark: #19110b;
+      --gold-leaf: #d8af64;
+      --gold-bright: #f0d08a;
+      --gold-dim: #9c773c;
+      --gold-line: rgba(216, 175, 100, 0.38);
+      --gold-glow: rgba(216, 175, 100, 0.22);
+      --crimson-wax: #a93b2a;
+      --sage-thread: #5d7c58;
+      --parchment: #efe5cf;
+      --ink-muted: #b6aa94;
+      --linen-bg: #1b1610;
     }
 
     * {
@@ -37,83 +34,130 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      background-color: var(--bg-drivein);
-      color: var(--text-drivein);
-      font-family: 'Space Mono', monospace, sans-serif;
+      background-color: var(--wood-dark);
+      background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(28, 43, 68, 0.72) 0%, rgba(11, 15, 24, 0.92) 52%, #070606 100%),
+        repeating-linear-gradient(90deg, rgba(255, 220, 160, 0.014) 0px, rgba(255, 220, 160, 0.014) 2px, transparent 2px, transparent 14px),
+        repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.22) 0px, rgba(0, 0, 0, 0.22) 1px, transparent 1px, transparent 5px);
+      color: var(--parchment);
+      font-family: 'IM Fell English', Georgia, serif;
       min-height: 100vh;
       overflow-x: hidden;
-      transition: background-color 0.4s ease, color 0.4s ease;
+      position: relative;
     }
 
-    /* ─── DRIVE-IN THEME ─── */
-    body.theme-drivein {
-      background: radial-gradient(ellipse at 50% 0%, #151122 0%, #06070C 70%, #020204 100%);
-      color: #E2E8F0;
+    /* Subtle antique scrollbar */
+    ::-webkit-scrollbar { width: 10px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0a0c12; }
+    ::-webkit-scrollbar-thumb { background: rgba(216, 175, 100, 0.35); border-radius: 6px; border: 2px solid #0a0c12; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(240, 208, 138, 0.65); }
+
+    /* ─── BACKGROUND ESOTERIC COLLAGE LAYER ─── */
+    .grimoire-collage-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
     }
 
-    /* ─── WHITMAN SAMPLER THEME ─── */
-    body.theme-sampler {
-      background-color: #14110C;
-      background-image: 
-        radial-gradient(#261E14 1px, transparent 1px),
-        linear-gradient(to right, rgba(255, 230, 180, 0.02) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 230, 180, 0.02) 1px, transparent 1px);
-      background-size: 20px 20px, 4px 4px, 4px 4px;
-      color: #EADFC9;
+    .collage-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.14;
+      color: var(--gold-leaf);
     }
 
-    /* Top Suite Bar */
+    .collage-glow {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 14% 18%, rgba(216, 175, 100, 0.09) 0%, transparent 42%),
+        radial-gradient(circle at 86% 22%, rgba(72, 118, 168, 0.11) 0%, transparent 45%),
+        radial-gradient(circle at 50% 82%, rgba(169, 59, 42, 0.08) 0%, transparent 48%);
+    }
+
+    @keyframes slowOrbit {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .orbit-spin {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: slowOrbit 140s linear infinite;
+    }
+
+    .orbit-spin-rev {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: slowOrbit 190s linear infinite reverse;
+    }
+
+    /* ─── TOP GRIMOIRE RIBBON BAR ─── */
     .top-suite-bar {
-      height: 42px;
-      background: rgba(8, 8, 14, 0.95);
-      border-bottom: 1px solid rgba(255, 107, 0, 0.35);
+      min-height: 48px;
+      background: linear-gradient(180deg, rgba(16, 22, 34, 0.97) 0%, rgba(10, 14, 22, 0.96) 100%);
+      border-bottom: 1.5px solid var(--gold-line);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.75);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 6px 18px;
       position: sticky;
       top: 0;
       z-index: 100;
-      backdrop-filter: blur(8px);
-    }
-
-    body.theme-sampler .top-suite-bar {
-      background: #1C1610;
-      border-bottom: 2px dashed #8C6239;
+      backdrop-filter: blur(10px);
     }
 
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+    }
+
+    .brand-sigil {
+      color: var(--gold-bright);
+      font-size: 16px;
+      text-shadow: 0 0 10px rgba(216, 175, 100, 0.5);
     }
 
     .brand-title {
-      font-family: 'Bebas Neue', cursive;
-      font-size: 20px;
-      letter-spacing: 2.5px;
-      color: #FF6B00;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      font-family: 'Cinzel', serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      color: var(--gold-bright);
+      text-transform: uppercase;
     }
 
-    body.theme-sampler .brand-title {
-      color: var(--gold-thread);
-      font-family: 'Cinzel', serif;
+    .brand-sub-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
       letter-spacing: 1.5px;
+      color: var(--ink-muted);
+      border-left: 1px solid var(--gold-line);
+      padding-left: 10px;
     }
 
     .suite-nav-btn {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #fff;
-      padding: 5px 10px;
-      font-size: 9px;
-      font-family: 'Syncopate', sans-serif;
+      background: rgba(216, 175, 100, 0.08);
+      border: 1px solid var(--gold-line);
+      color: var(--parchment);
+      padding: 6px 12px;
+      font-size: 10px;
+      font-family: 'Cinzel', serif;
       font-weight: 700;
-      letter-spacing: 1px;
+      letter-spacing: 1.2px;
       border-radius: 4px;
       text-decoration: none;
       cursor: pointer;
@@ -121,89 +165,151 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      text-transform: uppercase;
     }
 
     .suite-nav-btn:hover {
-      background: rgba(255, 107, 0, 0.25);
-      border-color: #FF6B00;
-      color: #FFD700;
+      background: rgba(216, 175, 100, 0.2);
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+      box-shadow: 0 0 14px rgba(216, 175, 100, 0.25);
     }
 
-    /* Theme Switcher Toggle */
-    .theme-switch-btn {
-      background: linear-gradient(90deg, #FF6B00, #FFD700);
-      color: #000;
-      font-weight: 800;
-      border: none;
-      box-shadow: 0 0 12px rgba(255, 107, 0, 0.4);
+    .gold-cta-btn {
+      background: linear-gradient(135deg, #b88940 0%, #e6c278 52%, #b07f36 100%);
+      color: #120d08;
+      border: 1px solid #f7dfa3;
+      font-weight: 900;
+      box-shadow: 0 4px 18px rgba(216, 175, 100, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.45);
     }
 
-    body.theme-sampler .theme-switch-btn {
-      background: linear-gradient(90deg, var(--gold-thread), #C84630);
-      color: #FFF;
-      box-shadow: 0 0 12px rgba(224, 168, 56, 0.3);
+    .gold-cta-btn:hover {
+      background: linear-gradient(135deg, #caa054 0%, #f5d896 52%, #c18f44 100%);
+      color: #090705;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(216, 175, 100, 0.48);
     }
 
-    /* Container */
+    /* ─── MAIN GRIMOIRE PAGE CONTAINER ─── */
     .page-container {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 24px 16px 80px;
-    }
-
-    /* Hero Banner */
-    .hero-marquee {
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 28px;
-      background: rgba(13, 17, 28, 0.9);
-      border: 2px solid rgba(255, 107, 0, 0.45);
-      border-radius: 12px;
-      padding: 24px;
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), 0 0 25px rgba(255, 107, 0, 0.15);
-      margin-bottom: 28px;
+      padding: 26px 18px 80px;
       position: relative;
-      overflow: hidden;
+      z-index: 2;
     }
 
-    body.theme-sampler .hero-marquee {
-      background: #241D15;
-      border: 3px double #A67C4A;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), inset 0 0 15px rgba(0,0,0,0.5);
-    }
-
-    /* Cross-stitch decorative ribbon on sampler mode */
-    .sampler-border-top {
-      display: none;
-      text-align: center;
-      font-family: 'Space Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 4px;
-      color: var(--gold-thread);
-      margin-bottom: 12px;
+    /* Decorative Alchemical Divider */
+    .alchemical-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 0 0 20px;
+      color: var(--gold-dim);
+      font-size: 12px;
+      letter-spacing: 6px;
       user-select: none;
     }
 
-    body.theme-sampler .sampler-border-top {
-      display: block;
+    .alchemical-divider::before,
+    .alchemical-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-line), transparent);
     }
 
-    /* Album Cover Display */
+    /* ─── HERO LEATHER-BOUND GRIMOIRE FOLIO ─── */
+    .hero-grimoire {
+      display: grid;
+      grid-template-columns: 38px 300px 1fr;
+      gap: 0;
+      background:
+        radial-gradient(ellipse at 30% 20%, rgba(28, 44, 72, 0.7) 0%, rgba(14, 21, 35, 0.96) 75%),
+        var(--indigo-leather);
+      border: 2px solid var(--gold-dim);
+      border-radius: 10px;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.85),
+        0 0 40px rgba(216, 175, 100, 0.12),
+        inset 0 0 0 5px #0c121e,
+        inset 0 0 0 6px rgba(216, 175, 100, 0.35);
+      margin-bottom: 26px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Embossed Leather Spine on Left (just like cover.jpg!) */
+    .book-spine {
+      background: linear-gradient(90deg, #1b120b 0%, #3a2719 35%, #23170e 72%, #120c07 100%);
+      border-right: 2px solid rgba(216, 175, 100, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+      box-shadow: inset -4px 0 12px rgba(0, 0, 0, 0.7);
+      user-select: none;
+    }
+
+    .spine-band {
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(180deg, rgba(240, 208, 138, 0.45), rgba(20, 12, 6, 0.9), rgba(216, 175, 100, 0.25));
+    }
+
+    .spine-fleur {
+      color: var(--gold-leaf);
+      font-size: 13px;
+      opacity: 0.85;
+      text-shadow: 0 1px 2px #000;
+    }
+
+    .spine-title-vert {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-family: 'Cinzel', serif;
+      font-size: 9px;
+      letter-spacing: 3px;
+      color: var(--gold-leaf);
+      font-weight: 700;
+      opacity: 0.9;
+    }
+
+    /* Corner Flourish SVGs */
+    .folio-corner {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      color: var(--gold-leaf);
+      opacity: 0.65;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .folio-corner.tl { top: 10px; left: 48px; }
+    .folio-corner.tr { top: 10px; right: 10px; transform: scaleX(-1); }
+    .folio-corner.bl { bottom: 10px; left: 48px; transform: scaleY(-1); }
+    .folio-corner.br { bottom: 10px; right: 10px; transform: scale(-1, -1); }
+
+    .hero-cover-col {
+      padding: 24px 16px 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 2;
+    }
+
     .cover-frame {
       position: relative;
       width: 100%;
-      border-radius: 8px;
+      border-radius: 6px;
       overflow: hidden;
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.9);
-      border: 1px solid rgba(255, 215, 0, 0.3);
-      aspect-ratio: 1 / 1.4;
-      background: #000;
-    }
-
-    body.theme-sampler .cover-frame {
-      border: 3px solid #8C6239;
-      outline: 2px dashed #E0A838;
-      outline-offset: -6px;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.9), 0 0 22px rgba(216, 175, 100, 0.18);
+      border: 2px solid var(--gold-dim);
+      aspect-ratio: 1 / 1;
+      background: #080a0f;
+      cursor: zoom-in;
     }
 
     .cover-img {
@@ -211,131 +317,150 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.3s ease;
+      transition: transform 0.35s ease;
     }
 
     .cover-frame:hover .cover-img {
-      transform: scale(1.02);
+      transform: scale(1.03);
+    }
+
+    .cover-caption-bar {
+      font-size: 9px;
+      font-family: 'Space Mono', monospace;
+      color: var(--ink-muted);
+      letter-spacing: 1px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cover-thumb-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
     }
 
     .cover-thumb {
-      width: 36px;
-      height: 36px;
+      width: 100%;
+      aspect-ratio: 1 / 1;
       border-radius: 4px;
       object-fit: cover;
       cursor: pointer;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(216, 175, 100, 0.25);
       transition: all 0.2s ease;
       opacity: 0.65;
     }
 
     .cover-thumb:hover, .cover-thumb.active {
       opacity: 1;
-      border-color: #FFD700;
-      transform: scale(1.1);
-      box-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+      border-color: var(--gold-bright);
+      transform: scale(1.08);
+      box-shadow: 0 0 10px rgba(216, 175, 100, 0.5);
     }
 
-    /* Hero Text & Controls */
+    /* Hero Content Right Column */
     .hero-content {
+      padding: 28px 30px 26px 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 18px;
+      z-index: 2;
     }
 
     .album-kicker {
-      font-family: 'Syncopate', sans-serif;
-      font-size: 10px;
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 3px;
-      color: #00E5FF;
+      letter-spacing: 3.5px;
+      color: var(--gold-leaf);
       text-transform: uppercase;
       margin-bottom: 6px;
-    }
-
-    body.theme-sampler .album-kicker {
-      color: var(--red-thread);
-      font-family: 'Cinzel', serif;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .album-headline {
-      font-family: 'Cinzel', serif;
-      font-size: 32px;
+      font-family: 'Cinzel Decorative', 'Cinzel', serif;
+      font-size: 36px;
       font-weight: 900;
-      color: #FFD700;
-      letter-spacing: 2px;
-      line-height: 1.15;
-      text-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+      letter-spacing: 1.5px;
+      line-height: 1.12;
+      background: linear-gradient(180deg, #f8e3ab 0%, #d8af64 58%, #9e7434 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.85));
       margin-bottom: 6px;
     }
 
-    body.theme-sampler .album-headline {
-      font-family: 'Playfair Display', serif;
-      color: var(--bone-thread);
-      text-shadow: 1px 1px 2px #000;
-    }
-
     .album-subheadline {
-      font-size: 13px;
-      color: #94A3B8;
-      margin-bottom: 14px;
-      font-style: italic;
-    }
-
-    body.theme-sampler .album-subheadline {
-      color: var(--gold-thread);
-    }
-
-    .album-blurb {
-      font-size: 12px;
-      line-height: 1.6;
-      color: #CBD5E1;
-      margin-bottom: 18px;
-    }
-
-    body.theme-sampler .album-blurb {
-      color: #D6CBB8;
       font-family: 'IM Fell English', serif;
-      font-size: 14px;
-      line-height: 1.5;
+      font-size: 17px;
+      color: var(--gold-bright);
+      font-style: italic;
+      margin-bottom: 14px;
+      opacity: 0.92;
     }
 
     .album-badges {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
+      gap: 7px;
+      margin-bottom: 16px;
     }
 
     .badge-pill {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 4px;
-      padding: 3px 8px;
+      background: rgba(216, 175, 100, 0.08);
+      border: 1px solid rgba(216, 175, 100, 0.35);
+      border-radius: 3px;
+      padding: 4px 10px;
       font-size: 10px;
-      color: #FFD700;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--gold-bright);
+      text-transform: uppercase;
     }
 
-    body.theme-sampler .badge-pill {
-      background: #19140E;
-      border: 1px dashed #8C6239;
-      color: var(--bone-thread);
+    .badge-pill.featured-genre {
+      background: rgba(169, 59, 42, 0.25);
+      border-color: rgba(216, 175, 100, 0.65);
+      color: #fbe7b5;
     }
 
-    /* Player Console */
+    .album-blurb {
+      font-size: 16px;
+      line-height: 1.65;
+      color: #dfd4be;
+      margin-bottom: 6px;
+    }
+
+    .alchemical-motto {
+      font-family: 'IM Fell English', serif;
+      font-style: italic;
+      font-size: 13px;
+      color: var(--gold-dim);
+      letter-spacing: 0.6px;
+      margin-bottom: 6px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(216, 175, 100, 0.28);
+    }
+
+    /* ─── MASTER GRAMOPHONE / AUDIO DECK CONSOLE ─── */
     .master-player-console {
-      background: rgba(10, 13, 22, 0.95);
-      border: 2px solid #FF6B00;
+      background: linear-gradient(180deg, rgba(19, 28, 44, 0.96) 0%, rgba(12, 17, 28, 0.98) 100%);
+      border: 1.5px solid var(--gold-dim);
       border-radius: 10px;
-      padding: 16px 20px;
-      box-shadow: 0 0 20px rgba(255, 107, 0, 0.25);
+      padding: 18px 22px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.75), inset 0 0 0 3px rgba(9, 13, 21, 0.9), inset 0 0 0 4px rgba(216, 175, 100, 0.2);
       margin-bottom: 24px;
-    }
-
-    body.theme-sampler .master-player-console {
-      background: #201912;
-      border: 2px solid #A67C4A;
-      box-shadow: inset 0 0 10px rgba(0,0,0,0.5), 0 4px 15px rgba(0,0,0,0.4);
     }
 
     .now-playing-row {
@@ -344,60 +469,48 @@
       justify-content: space-between;
       margin-bottom: 12px;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
     .now-playing-info {
       flex: 1;
-      overflow: hidden;
+      min-width: 220px;
     }
 
     .now-playing-label {
-      font-size: 9px;
-      font-family: 'Syncopate', sans-serif;
-      color: #00E5FF;
+      font-size: 9.5px;
+      font-family: 'Space Mono', monospace;
+      color: var(--gold-leaf);
       letter-spacing: 2px;
-    }
-
-    body.theme-sampler .now-playing-label {
-      color: var(--red-thread);
+      text-transform: uppercase;
+      margin-bottom: 2px;
     }
 
     .now-playing-title {
-      font-size: 18px;
+      font-size: 21px;
       font-weight: 700;
-      color: #FFD700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      color: var(--gold-bright);
       font-family: 'Cinzel', serif;
-    }
-
-    body.theme-sampler .now-playing-title {
-      color: var(--bone-thread);
-      font-family: 'Playfair Display', serif;
+      line-height: 1.2;
     }
 
     .now-playing-sub {
-      font-size: 11px;
-      color: #94A3B8;
+      font-size: 14px;
+      color: var(--ink-muted);
+      font-style: italic;
     }
 
-    body.theme-sampler .now-playing-sub {
-      color: var(--gold-thread);
-    }
-
-    /* Player Progress Slider */
     .progress-container {
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .time-readout {
       font-size: 11px;
-      font-mono: true;
-      color: #AAA;
+      font-family: 'Space Mono', monospace;
+      color: var(--gold-leaf);
       min-width: 44px;
     }
 
@@ -406,31 +519,23 @@
       -webkit-appearance: none;
       height: 6px;
       border-radius: 3px;
-      background: #1E2538;
+      background: #1d283b;
+      border: 1px solid rgba(216, 175, 100, 0.25);
       outline: none;
       cursor: pointer;
     }
 
-    body.theme-sampler .scrub-slider {
-      background: #3B2E20;
-    }
-
     .scrub-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
-      width: 14px;
-      height: 14px;
+      width: 15px;
+      height: 15px;
       border-radius: 50%;
-      background: #FF6B00;
-      box-shadow: 0 0 8px #FF6B00;
+      background: radial-gradient(circle, #fbe7b5 0%, #c89847 75%);
+      border: 1px solid #fff2cc;
+      box-shadow: 0 0 10px rgba(216, 175, 100, 0.7);
       cursor: pointer;
     }
 
-    body.theme-sampler .scrub-slider::-webkit-slider-thumb {
-      background: var(--gold-thread);
-      box-shadow: 0 0 6px rgba(224, 168, 56, 0.8);
-    }
-
-    /* Transport Buttons */
     .transport-controls {
       display: flex;
       align-items: center;
@@ -443,158 +548,147 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .ctrl-btn {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #fff;
-      padding: 6px 14px;
-      border-radius: 5px;
+      background: rgba(216, 175, 100, 0.08);
+      border: 1px solid rgba(216, 175, 100, 0.35);
+      color: var(--parchment);
+      padding: 7px 14px;
+      border-radius: 4px;
       cursor: pointer;
-      font-family: 'Space Mono', monospace;
-      font-size: 12px;
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
       display: inline-flex;
       align-items: center;
       gap: 6px;
       transition: all 0.15s ease;
+      text-transform: uppercase;
     }
 
     .ctrl-btn:hover {
-      background: rgba(255, 107, 0, 0.3);
-      border-color: #FF6B00;
-      color: #FFD700;
+      background: rgba(216, 175, 100, 0.22);
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
     }
 
     .ctrl-play-btn {
-      background: linear-gradient(90deg, #FF6B00, #FFD700);
-      color: #000;
-      font-weight: 800;
-      padding: 8px 20px;
-      font-size: 14px;
-      border: none;
-      box-shadow: 0 0 15px rgba(255, 107, 0, 0.4);
+      background: linear-gradient(135deg, #b88940 0%, #e9c77f 55%, #a87932 100%);
+      color: #120d08;
+      font-weight: 900;
+      padding: 8px 22px;
+      font-size: 12px;
+      border: 1px solid #f7dfa3;
+      box-shadow: 0 0 16px rgba(216, 175, 100, 0.35);
     }
 
-    body.theme-sampler .ctrl-play-btn {
-      background: linear-gradient(90deg, var(--gold-thread), #C84630);
-      color: #FFF;
+    .ctrl-play-btn:hover {
+      background: linear-gradient(135deg, #cba052 0%, #f7dca0 55%, #be8d42 100%);
+      color: #090705;
     }
 
     .radio-ad-btn {
-      background: rgba(0, 229, 255, 0.15);
-      border: 1px solid #00E5FF;
-      color: #00E5FF;
+      background: rgba(169, 59, 42, 0.2);
+      border: 1px solid rgba(216, 175, 100, 0.45);
+      color: var(--gold-bright);
       font-size: 10px;
-      font-family: 'Syncopate', sans-serif;
-      font-weight: 700;
-      padding: 6px 12px;
     }
 
-    /* Volumes Filter Pills */
+    /* ─── VOLUME FILTER CHAPTER TABS ─── */
     .volume-filter-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       overflow-x: auto;
-      padding-bottom: 8px;
+      padding-bottom: 10px;
       margin-bottom: 18px;
     }
 
     .vol-btn {
-      padding: 6px 12px;
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #AAA;
+      padding: 7px 13px;
+      border-radius: 4px;
+      background: rgba(16, 24, 38, 0.85);
+      border: 1px solid rgba(216, 175, 100, 0.28);
+      color: var(--ink-muted);
       font-size: 10px;
-      font-family: 'Syncopate', sans-serif;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      letter-spacing: 1px;
       cursor: pointer;
       white-space: nowrap;
       transition: all 0.2s ease;
     }
 
     .vol-btn:hover, .vol-btn.active {
-      background: rgba(255, 107, 0, 0.25);
-      border-color: #FF6B00;
-      color: #FFD700;
+      background: rgba(216, 175, 100, 0.18);
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+      box-shadow: 0 0 12px rgba(216, 175, 100, 0.18);
     }
 
-    body.theme-sampler .vol-btn.active {
-      background: var(--cloth-sampler);
-      border-color: var(--gold-thread);
-      color: var(--bone-thread);
-      border-style: solid;
-    }
-
-    /* Tracklist Grid */
+    /* ─── GRIMOIRE TRACKLIST FOLIO CARDS ─── */
     .tracklist-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-      gap: 14px;
-      margin-bottom: 36px;
+      grid-template-columns: repeat(auto-fill, minmax(345px, 1fr));
+      gap: 15px;
+      margin-bottom: 40px;
     }
 
     .track-card {
-      background: rgba(14, 18, 30, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 8px;
-      padding: 14px;
+      background: linear-gradient(160deg, rgba(19, 28, 45, 0.92) 0%, rgba(12, 18, 30, 0.95) 100%);
+      border: 1px solid rgba(216, 175, 100, 0.28);
+      border-radius: 7px;
+      padding: 15px 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: all 0.2s ease;
+      transition: all 0.22s ease;
       cursor: pointer;
       position: relative;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+    }
+
+    .track-card::before {
+      content: '✦';
+      position: absolute;
+      top: 7px;
+      right: 10px;
+      font-size: 9px;
+      color: rgba(216, 175, 100, 0.35);
+      pointer-events: none;
     }
 
     .track-card:hover {
-      border-color: #FF6B00;
+      border-color: var(--gold-bright);
       transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6), 0 0 12px rgba(255, 107, 0, 0.2);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.72), 0 0 16px rgba(216, 175, 100, 0.18);
     }
 
     .track-card.active {
-      border: 2px solid #FFD700;
-      background: rgba(30, 24, 16, 0.95);
-      box-shadow: 0 0 20px rgba(255, 215, 0, 0.35);
-    }
-
-    body.theme-sampler .track-card {
-      background: #1E1812;
-      border: 1px solid #4D3926;
-      box-shadow: inset 0 0 5px rgba(0,0,0,0.5);
-    }
-
-    body.theme-sampler .track-card:hover {
-      border-color: var(--gold-thread);
-    }
-
-    body.theme-sampler .track-card.active {
-      border: 2px solid var(--gold-thread);
-      background: #2A2118;
+      border: 1.5px solid var(--gold-bright);
+      background: linear-gradient(160deg, rgba(38, 30, 20, 0.96) 0%, rgba(18, 25, 39, 0.97) 100%);
+      box-shadow: 0 0 24px rgba(216, 175, 100, 0.3);
     }
 
     .track-header {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
+      gap: 11px;
       margin-bottom: 8px;
+      padding-right: 14px;
     }
 
     .track-num {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 24px;
-      color: #FF6B00;
-      line-height: 1;
-      min-width: 28px;
-    }
-
-    body.theme-sampler .track-num {
-      color: var(--red-thread);
       font-family: 'Cinzel', serif;
-      font-size: 18px;
-      font-weight: 800;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--gold-leaf);
+      line-height: 1.1;
+      min-width: 30px;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
     }
 
     .track-meta {
@@ -602,82 +696,80 @@
     }
 
     .track-title {
-      font-size: 14px;
+      font-family: 'Cinzel', serif;
+      font-size: 14.5px;
       font-weight: 700;
-      color: #FFF;
+      color: var(--parchment);
       line-height: 1.3;
       margin-bottom: 2px;
     }
 
-    body.theme-sampler .track-title {
-      color: var(--bone-thread);
-      font-family: 'Playfair Display', serif;
-    }
-
     .track-sub {
-      font-size: 11px;
-      color: #94A3B8;
+      font-size: 13px;
+      color: var(--gold-leaf);
       font-style: italic;
-    }
-
-    body.theme-sampler .track-sub {
-      color: var(--gold-thread);
     }
 
     .track-badge {
       font-size: 10px;
-      color: #00E5FF;
+      color: var(--gold-dim);
       font-family: 'Space Mono', monospace;
+      white-space: nowrap;
     }
 
     .track-teaser {
-      font-size: 11px;
-      color: #AAA;
-      line-height: 1.4;
-      margin: 8px 0;
-      font-family: 'Space Mono', monospace;
-    }
-
-    body.theme-sampler .track-teaser {
-      color: #C0B5A1;
-      font-family: 'IM Fell English', serif;
-      font-size: 12px;
+      font-size: 13.5px;
+      color: #c8bca6;
+      line-height: 1.48;
+      margin: 6px 0 10px;
+      font-style: italic;
     }
 
     .track-actions {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px dashed rgba(255, 255, 255, 0.1);
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 9px;
+      border-top: 1px dashed rgba(216, 175, 100, 0.22);
+    }
+
+    .side-tag {
+      font-size: 10px;
+      font-family: 'Space Mono', monospace;
+      color: var(--gold-dim);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
     }
 
     .action-btn {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(216, 175, 100, 0.08);
+      border: 1px solid rgba(216, 175, 100, 0.3);
       border-radius: 4px;
-      padding: 4px 8px;
+      padding: 4px 9px;
       font-size: 10px;
-      color: #CBD5E1;
+      font-family: 'Space Mono', monospace;
+      color: var(--parchment);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 4px;
       transition: all 0.15s ease;
+      text-decoration: none;
     }
 
     .action-btn:hover {
-      background: rgba(255, 215, 0, 0.2);
-      border-color: #FFD700;
-      color: #FFD700;
+      background: rgba(216, 175, 100, 0.22);
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
     }
 
-    /* Modal Backdrop */
+    /* ─── MODALS: GRIMOIRE LINER NOTES & EMBROIDERED NEEDLEPOINT LYRICS ─── */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.85);
+      background: rgba(4, 6, 10, 0.88);
       backdrop-filter: blur(8px);
       z-index: 1000;
       display: none;
@@ -691,128 +783,139 @@
     }
 
     .modal-dialog {
-      background: #0E1322;
-      border: 2px solid #FF6B00;
-      border-radius: 12px;
-      max-width: 650px;
+      background: linear-gradient(180deg, #141e30 0%, #0d1320 100%);
+      border: 2px solid var(--gold-dim);
+      border-radius: 10px;
+      max-width: 680px;
       width: 100%;
-      max-height: 85vh;
+      max-height: 86vh;
       overflow-y: auto;
-      padding: 24px;
-      box-shadow: 0 0 35px rgba(255, 107, 0, 0.35);
+      padding: 26px 28px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9), inset 0 0 0 4px #0a0f18, inset 0 0 0 5px rgba(216, 175, 100, 0.25);
       position: relative;
+      color: var(--parchment);
     }
 
-    body.theme-sampler .modal-dialog {
-      background: #221B14;
-      border: 3px double #A67C4A;
-      box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
-      color: #EADFC9;
+    /* Embroidered Cloth-Sampler Styling ONLY for Lyric Sheets & Liner Cards */
+    .modal-dialog.needlepoint-cloth {
+      background-color: #211b13;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(255, 240, 210, 0.03) 0px, rgba(255, 240, 210, 0.03) 1px, transparent 1px, transparent 4px),
+        repeating-linear-gradient(90deg, rgba(255, 240, 210, 0.03) 0px, rgba(255, 240, 210, 0.03) 1px, transparent 1px, transparent 4px);
+      border: 3px double #b6894b;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.92), inset 0 0 28px rgba(0, 0, 0, 0.65);
     }
 
     .modal-close {
       position: absolute;
-      top: 16px;
+      top: 14px;
       right: 16px;
       background: none;
       border: none;
-      color: #AAA;
+      color: var(--gold-leaf);
       font-size: 20px;
       cursor: pointer;
     }
 
     .modal-close:hover {
-      color: #FF6B00;
+      color: var(--gold-bright);
     }
 
     .fact-section-title {
       font-size: 11px;
-      font-family: 'Syncopate', sans-serif;
+      font-family: 'Cinzel', serif;
       font-weight: 700;
-      color: #FFD700;
+      color: var(--gold-bright);
       letter-spacing: 2px;
-      margin: 14px 0 6px;
+      margin: 16px 0 8px;
       text-transform: uppercase;
-      border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+      border-bottom: 1px solid rgba(216, 175, 100, 0.25);
       padding-bottom: 4px;
     }
 
-    body.theme-sampler .fact-section-title {
-      color: var(--gold-thread);
-      font-family: 'Cinzel', serif;
-    }
-
     .fact-bullet {
-      font-size: 12px;
-      line-height: 1.5;
-      margin-bottom: 6px;
-      padding-left: 14px;
+      font-size: 15px;
+      line-height: 1.58;
+      margin-bottom: 8px;
+      padding-left: 16px;
       position: relative;
+      color: #e6dac3;
     }
 
     .fact-bullet::before {
-      content: '•';
+      content: '✦';
       position: absolute;
       left: 0;
-      color: #FF6B00;
+      top: 1px;
+      font-size: 10px;
+      color: var(--gold-leaf);
     }
 
-    body.theme-sampler .fact-bullet::before {
-      content: '✚';
-      font-size: 9px;
-      color: var(--red-thread);
-    }
-
-    /* Whitman Sampler Needlepoint Lyrics Frame */
+    /* Authentic Embroidered Cloth-Sampler Lyric Box */
     .sampler-lyric-box {
-      border: 3px dashed #8C6239;
-      background: #18130E;
-      padding: 20px;
+      border: 2px dashed #a87b43;
+      outline: 1px solid rgba(169, 59, 42, 0.55);
+      outline-offset: -7px;
+      background:
+        repeating-linear-gradient(45deg, rgba(255, 236, 198, 0.02) 0px, rgba(255, 236, 198, 0.02) 2px, transparent 2px, transparent 6px),
+        #18130d;
+      padding: 22px 24px;
       border-radius: 6px;
-      margin-top: 16px;
-      box-shadow: inset 0 0 15px rgba(0,0,0,0.7);
+      margin-top: 14px;
+      box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.72);
     }
 
     .sampler-x-border {
       text-align: center;
-      color: var(--gold-thread);
+      color: var(--gold-leaf);
+      font-family: 'Space Mono', monospace;
       font-size: 10px;
       letter-spacing: 3px;
       user-select: none;
       margin: 8px 0;
     }
 
-    .sampler-lyrics-body {
-      white-space: pre-wrap;
-      font-family: 'Playfair Display', serif;
-      font-size: 14px;
-      line-height: 1.7;
-      color: #F6F1E5;
-      padding: 10px;
+    .sampler-x-border .stitch-red {
+      color: #c8523d;
     }
 
-    /* Footer Suite Strip */
+    .sampler-x-border .stitch-sage {
+      color: #779e70;
+    }
+
+    .sampler-lyrics-body {
+      white-space: pre-wrap;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 15px;
+      line-height: 1.75;
+      color: #f4ebd8;
+      padding: 6px 8px;
+    }
+
+    /* ─── FOOTER CONSTELLATION STRIP ─── */
     .suite-footer-strip {
-      background: rgba(10, 14, 24, 0.95);
-      border-top: 1px solid rgba(255, 107, 0, 0.3);
-      padding: 30px 16px;
+      background: linear-gradient(180deg, rgba(12, 17, 28, 0.94) 0%, rgba(7, 9, 14, 0.98) 100%);
+      border-top: 1.5px solid var(--gold-line);
+      padding: 34px 18px 46px;
       margin-top: 40px;
+      position: relative;
+      z-index: 2;
     }
 
     .suite-links-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
       margin-top: 16px;
     }
 
     .suite-card-link {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(17, 25, 40, 0.78);
+      border: 1px solid rgba(216, 175, 100, 0.22);
       border-radius: 6px;
-      padding: 10px 14px;
+      padding: 12px 14px;
       text-decoration: none;
-      color: #E2E8F0;
+      color: var(--parchment);
       transition: all 0.2s ease;
       display: flex;
       flex-direction: column;
@@ -820,48 +923,184 @@
     }
 
     .suite-card-link:hover {
-      background: rgba(255, 107, 0, 0.15);
-      border-color: #FF6B00;
-      color: #FFD700;
+      background: rgba(216, 175, 100, 0.12);
+      border-color: var(--gold-bright);
+      transform: translateY(-2px);
     }
 
-    @media (max-width: 768px) {
-      .hero-marquee {
+    @media (max-width: 860px) {
+      .hero-grimoire {
         grid-template-columns: 1fr;
       }
+      .book-spine {
+        display: none;
+      }
+      .folio-corner.tl, .folio-corner.bl { left: 10px; }
+      .hero-cover-col {
+        padding: 22px 22px 6px;
+      }
       .cover-frame {
-        max-width: 240px;
+        max-width: 280px;
         margin: 0 auto;
       }
+      .hero-content {
+        padding: 14px 22px 24px;
+      }
       .album-headline {
-        font-size: 24px;
+        font-size: 27px;
       }
       .tracklist-grid {
         grid-template-columns: 1fr;
       }
+      .brand-sub-tag {
+        display: none;
+      }
     }
   </style>
 </head>
-<body class="theme-drivein">
+<body>
 
-  <!-- Top Floating Header Bar -->
+  <!-- Atmospheric Esoteric Background Collage (Album Mythology Engraved in Antique Gold) -->
+  <div class="grimoire-collage-bg" aria-hidden="true">
+    <div class="collage-glow"></div>
+    <svg class="collage-layer" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="parchmentStars" width="220" height="220" patternUnits="userSpaceOnUse">
+          <circle cx="24" cy="36" r="1.2" fill="currentColor" opacity="0.55" />
+          <circle cx="140" cy="68" r="0.9" fill="currentColor" opacity="0.4" />
+          <circle cx="88" cy="158" r="1.4" fill="currentColor" opacity="0.45" />
+          <circle cx="195" cy="190" r="1" fill="currentColor" opacity="0.5" />
+          <path d="M170 28 L172 34 L178 36 L172 38 L170 44 L168 38 L162 36 L168 34 Z" fill="currentColor" opacity="0.35" />
+        </pattern>
+      </defs>
+
+      <!-- Starfield dusting -->
+      <rect width="1600" height="1000" fill="url(#parchmentStars)" />
+
+      <!-- TOP-LEFT: Celestial Astrolabe, Crescent Moon & Radiant Sun (As Above) -->
+      <g transform="translate(200, 195)" stroke="currentColor" fill="none" stroke-width="1.2">
+        <g class="orbit-spin">
+          <circle cx="0" cy="0" r="155" stroke-dasharray="4 6" opacity="0.55" />
+          <circle cx="0" cy="0" r="126" opacity="0.45" />
+          <circle cx="0" cy="0" r="96" stroke-dasharray="10 5" opacity="0.6" />
+          <polygon points="0,-124 107,62 -107,62" opacity="0.4" />
+          <polygon points="0,124 107,-62 -107,-62" opacity="0.4" />
+        </g>
+        <!-- Crescent Moon -->
+        <path d="M-48,-52 A56,56 0 1,0 -48,52 A42,42 0 1,1 -48,-52 Z" fill="currentColor" opacity="0.45" stroke="none" />
+        <!-- Radiant Sun -->
+        <g transform="translate(52, -10)">
+          <circle cx="0" cy="0" r="22" stroke-width="1.5" />
+          <circle cx="0" cy="0" r="12" fill="currentColor" opacity="0.35" />
+          <path d="M0,-38 L0,-26 M0,26 L0,38 M-38,0 L-26,0 M26,0 L38,0 M-27,-27 L-18,-18 M18,18 L27,27 M27,-27 L18,-18 M-18,18 L-27,27" />
+        </g>
+      </g>
+
+      <!-- TOP-RIGHT: Jack Parsons Mojave JATO Rocket Arc & Thelemic 93 Unicursal Hexagram -->
+      <g transform="translate(1380, 190)" stroke="currentColor" fill="none" stroke-width="1.2">
+        <circle cx="0" cy="0" r="145" stroke-dasharray="2 7" opacity="0.45" />
+        <!-- Unicursal Hexagram -->
+        <polygon points="0,-92 78,44 -78,-44 0,92 78,-44 -78,44" stroke-width="1.4" opacity="0.65" />
+        <circle cx="0" cy="0" r="24" opacity="0.55" />
+        <text x="0" y="6" text-anchor="middle" fill="currentColor" font-family="Cinzel, serif" font-size="18" opacity="0.7">93</text>
+        <!-- Rocket Trajectory Curve & Vintage Finned Rocket -->
+        <path d="M-190,130 Q-60,30 110,-120" stroke-dasharray="6 6" opacity="0.55" />
+        <g transform="translate(88, -100) rotate(42)">
+          <path d="M0,-24 C8,-12 8,8 6,18 L-6,18 C-8,8 -8,-12 0,-24 Z" fill="currentColor" opacity="0.35" />
+          <path d="M-6,8 L-14,20 L-6,17 M6,8 L14,20 L6,17" />
+          <circle cx="0" cy="-4" r="3" />
+        </g>
+      </g>
+
+      <!-- MID-LEFT: John Dee's Enochian Angel Table & Obsidian Scrying Mirror -->
+      <g transform="translate(145, 560)" stroke="currentColor" fill="none" stroke-width="1.1" opacity="0.8">
+        <!-- Enochian Watchtower Grid -->
+        <rect x="-78" y="-78" width="156" height="156" stroke-width="1.5" />
+        <line x1="-26" y1="-78" x2="-26" y2="78" />
+        <line x1="26" y1="-78" x2="26" y2="78" />
+        <line x1="-78" y1="-26" x2="78" y2="-26" />
+        <line x1="-78" y1="26" x2="78" y2="26" />
+        <text x="-52" y="-46" text-anchor="middle" fill="currentColor" font-family="Cinzel, serif" font-size="14">O</text>
+        <text x="0" y="-46" text-anchor="middle" fill="currentColor" font-family="Cinzel, serif" font-size="14">L</text>
+        <text x="52" y="-46" text-anchor="middle" fill="currentColor" font-family="Cinzel, serif" font-size="14">S</text>
+        <text x="-52" y="6" text-anchor="middle" fill="currentColor" font-family="Cinzel, serif" font-size="14">Z</text>
+        <text x="0" y="6" text-anchor="middle" fill="currentColor" font-family="Cinzel, serif" font-size="14">A</text>
+        <text x="52" y="6" text-anchor="middle" fill="currentColor" font-family="Cinzel, serif" font-size="14">X</text>
+        <text x="-52" y="58" text-anchor="middle" fill="currentColor" font-family="Cinzel, serif" font-size="14">V</text>
+        <text x="0" y="58" text-anchor="middle" fill="currentColor" font-family="Cinzel, serif" font-size="14">O</text>
+        <text x="52" y="58" text-anchor="middle" fill="currentColor" font-family="Cinzel, serif" font-size="14">R</text>
+        <!-- Obsidian Hand Mirror -->
+        <g transform="translate(88, 62) rotate(-18)">
+          <circle cx="0" cy="0" r="34" fill="currentColor" opacity="0.16" stroke-width="1.8" />
+          <circle cx="0" cy="0" r="28" stroke-dasharray="3 3" />
+          <rect x="-5" y="34" width="10" height="36" rx="3" />
+        </g>
+      </g>
+
+      <!-- MID-RIGHT: Voynich Botanical Folio & Flamel's Alchemical Ouroboros / Alembic -->
+      <g transform="translate(1435, 560)" stroke="currentColor" fill="none" stroke-width="1.2">
+        <g class="orbit-spin-rev">
+          <circle cx="0" cy="0" r="110" stroke-width="2" stroke-dasharray="14 6" opacity="0.55" />
+          <circle cx="0" cy="0" r="92" opacity="0.4" />
+        </g>
+        <!-- Alchemical Alembic / Retort -->
+        <path d="M-24,42 C-38,24 -32,-10 -8,-22 L-8,-48 L8,-48 L8,-22 C32,-10 38,24 24,42 Z" fill="currentColor" opacity="0.14" stroke-width="1.5" />
+        <path d="M8,-36 C36,-36 52,-14 62,18" stroke-width="1.5" />
+        <!-- Strange Voynich Botanical Sprout -->
+        <path d="M-85,95 C-82,50 -62,20 -55,-20 M-68,45 C-92,32 -102,12 -90,0 C-74,10 -68,26 -68,45 Z M-60,15 C-38,4 -32,-14 -45,-24 C-58,-14 -60,2 -60,15 Z" opacity="0.65" />
+      </g>
+
+      <!-- BOTTOM-LEFT: Shortwave Signal from Aldebaran / Hyades & Yellow Sign Motif -->
+      <g transform="translate(260, 870)" stroke="currentColor" fill="none" stroke-width="1.2">
+        <!-- Shortwave Sine Waves -->
+        <path d="M-210,0 Q-180,-38 -150,0 T-90,0 T-30,0 T30,0 T90,0 T150,0" opacity="0.55" />
+        <path d="M-210,16 Q-180,-12 -150,16 T-90,16 T-30,16 T30,16 T90,16 T150,16" stroke-dasharray="4 4" opacity="0.35" />
+        <!-- Hyades Constellation V-Cluster + Aldebaran -->
+        <polyline points="-80,-65 -35,-42 10,-28 55,-58 98,-82" stroke-dasharray="3 4" opacity="0.55" />
+        <circle cx="-80" cy="-65" r="3" fill="currentColor" />
+        <circle cx="-35" cy="-42" r="2.5" fill="currentColor" />
+        <circle cx="10" cy="-28" r="5" fill="currentColor" />
+        <circle cx="55" cy="-58" r="2.5" fill="currentColor" />
+        <circle cx="98" cy="-82" r="3" fill="currentColor" />
+      </g>
+
+      <!-- BOTTOM-RIGHT: Gnarled Roots & Coiled Serpent ("So Below") + Emerald Tablet Triangles -->
+      <g transform="translate(1320, 865)" stroke="currentColor" fill="none" stroke-width="1.3">
+        <!-- Coiled Serpent -->
+        <path d="M-120,25 C-90,-35 -20,-35 0,0 C20,35 80,35 110,-15 C128,-44 95,-68 72,-54 C52,-42 66,-16 90,-10" stroke-width="2" opacity="0.6" />
+        <!-- Gnarled Roots -->
+        <path d="M-160,-55 C-150,-15 -180,20 -205,55 M-160,-55 C-145,-10 -142,24 -152,65 M-160,-55 C-138,-22 -118,12 -102,48" opacity="0.55" />
+        <!-- Inverted Hermetic Triangles -->
+        <polygon points="0,-78 28,-30 -28,-30" opacity="0.55" />
+        <polygon points="0,34 28,-14 -28,-14" opacity="0.55" />
+      </g>
+
+      <!-- CENTER WATERMARK: Subtle Large Alchemical Compass & Celestial Ring -->
+      <g transform="translate(800, 500)" stroke="currentColor" fill="none" stroke-width="1" opacity="0.45">
+        <circle cx="0" cy="0" r="320" stroke-dasharray="2 10" />
+        <circle cx="0" cy="0" r="250" opacity="0.4" />
+        <polygon points="0,-248 214,124 -214,124" opacity="0.3" />
+        <polygon points="0,248 214,-124 -214,-124" opacity="0.3" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- Top Grimoire Navigation Ribbon -->
   <header class="top-suite-bar">
     <div class="brand-group">
-      <div class="brand-title">
-        <span>🍿</span>
-        <span>INTERZONE DRIVE-IN · 99.3 FM</span>
-      </div>
+      <span class="brand-sigil">✦</span>
+      <span class="brand-title">As Above, So Below</span>
+      <span class="brand-sub-tag">O'SHIBBOLETH · AN OCCULT SONGBOOK</span>
     </div>
 
-    <div style="display:flex; align-items:center; gap:8px;">
-      <!-- Theme Switcher Button -->
-      <button class="suite-nav-btn theme-switch-btn" id="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Whitman Sampler needlepoint mode vs Interzone Drive-In mode">
-        <span id="theme-icon">🧵</span>
-        <span id="theme-label">WHITMAN SAMPLER</span>
+    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+      <button onclick="openDownloadModal()" class="suite-nav-btn gold-cta-btn" title="Download full 30-track album, 12 covers, lyric sheets & liner notes">
+        <span>📦</span>
+        <span>Download Album</span>
       </button>
 
-      <!-- Suite Navigation Dropdown Jump -->
-      <select onchange="if(this.value){window.open(this.value,'_blank');this.selectedIndex=0;}" class="suite-nav-btn" style="background:#151122; color:#FFD700; border-color:rgba(255,215,0,0.5);">
+      <!-- Strangelet Suite Navigation Dropdown -->
+      <select aria-label="Strangelet Suite Navigation" onchange="if(this.value){window.open(this.value,'_blank');this.selectedIndex=0;}" class="suite-nav-btn" style="background:#101826; color:#f0d08a; border-color:rgba(216,175,100,0.5);">
         <option value="" selected>⚡ STRANGELET SUITE ▾</option>
         <option value="https://interzone-drive-in.vercel.app/">🍿 Interzone Drive-In (Main Lot)</option>
         <option value="https://perchance.org/strangelet-cine-sampler">📽️ 1. Cine-Sampler (Shot Library v2.0)</option>
@@ -878,66 +1117,94 @@
 
   <div class="page-container">
 
-    <!-- Sampler Top Needlework Border (visible in Sampler mode) -->
-    <div class="sampler-border-top">
-      × × × ✚ ✦ ❖ ✦ ✚ · AS ABOVE, SO BELOW · ✚ ✦ ❖ ✦ ✚ × × ×
-    </div>
+    <div class="alchemical-divider">☉ ☽ ☿ ✦ ⚜ ✦ 🜂 🜄 🜃</div>
 
-    <!-- Hero Album Marquee -->
-    <section class="hero-marquee">
-      <div style="display:flex; flex-direction:column; gap:8px;">
-        <div class="cover-frame" onclick="openCoverLightbox()" style="cursor:zoom-in;" title="Click to view full-resolution cover art">
-          <img src="./cover.jpg" alt="As Above, So Below Cover Art" class="cover-img" id="hero-cover-img" onerror="this.src='./covers/cover_06.jpg'" />
+    <!-- Hero Illuminated Leather-Bound Grimoire Folio -->
+    <section class="hero-grimoire">
+      <!-- Embossed Leather Spine -->
+      <div class="book-spine" aria-hidden="true">
+        <span class="spine-fleur">⚜</span>
+        <div class="spine-band"></div>
+        <span class="spine-title-vert">AS ABOVE · SO BELOW</span>
+        <div class="spine-band"></div>
+        <span class="spine-fleur">⚜</span>
+        <div class="spine-band"></div>
+        <span class="spine-fleur">✦</span>
+        <div class="spine-band"></div>
+        <span class="spine-fleur">⚜</span>
+      </div>
+
+      <!-- Ornate Gold Corner Filigree -->
+      <svg class="folio-corner tl" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2,38 L2,2 L38,2 M8,32 L8,8 L32,8 M2,2 C14,6 18,12 18,18 C12,18 6,14 2,2 Z" /></svg>
+      <svg class="folio-corner tr" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2,38 L2,2 L38,2 M8,32 L8,8 L32,8 M2,2 C14,6 18,12 18,18 C12,18 6,14 2,2 Z" /></svg>
+      <svg class="folio-corner bl" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2,38 L2,2 L38,2 M8,32 L8,8 L32,8 M2,2 C14,6 18,12 18,18 C12,18 6,14 2,2 Z" /></svg>
+      <svg class="folio-corner br" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2,38 L2,2 L38,2 M8,32 L8,8 L32,8 M2,2 C14,6 18,12 18,18 C12,18 6,14 2,2 Z" /></svg>
+
+      <!-- Cover Art & 12-Edition Switcher -->
+      <div class="hero-cover-col">
+        <div class="cover-frame" onclick="openCoverLightbox()" title="Click to view full-resolution cover art">
+          <img src="./cover.jpg" alt="As Above, So Below: An Occult Songbook Cover Art" class="cover-img" id="hero-cover-img" onerror="this.src='./covers/cover_06.jpg'" />
         </div>
-        
-        <!-- Interactive Cover Art Edition Switcher -->
-        <div style="font-size:9px; font-family:'Syncopate',sans-serif; color:#AAA; letter-spacing:1px; margin-top:2px; display:flex; justify-content:space-between; align-items:center;">
-          <span>SELECT COVER EDITION:</span>
-          <span style="color:#FF6B00; font-size:8px;">7 LEATHER & WOODCUT EDITIONS</span>
+
+        <div class="cover-caption-bar">
+          <span>GRIMOIRE COVERS</span>
+          <span style="color:var(--gold-bright);">12 EDITIONS</span>
         </div>
-        <div style="display:flex; gap:6px; overflow-x:auto; padding-bottom:4px;" id="cover-thumb-row">
-          <img src="./covers/cover_06.jpg" onclick="switchCover('./covers/cover_06.jpg', this)" class="cover-thumb active" title="Midnight Indigo Leather Edition" />
-          <img src="./covers/cover_10.jpg" onclick="switchCover('./covers/cover_10.jpg', this)" class="cover-thumb" title="Antique Saddle Brown Leather" />
+
+        <div class="cover-thumb-grid" id="cover-thumb-row">
+          <img src="./cover.jpg" onclick="switchCover('./cover.jpg', this)" class="cover-thumb active" title="Primary Indigo Leather Grimoire" />
           <img src="./covers/cover_04.jpg" onclick="switchCover('./covers/cover_04.jpg', this)" class="cover-thumb" title="Gothic Alchemical Woodcut Engraving" />
+          <img src="./covers/cover_06.jpg" onclick="switchCover('./covers/cover_06.jpg', this)" class="cover-thumb" title="Midnight Indigo Edition" />
+          <img src="./covers/cover_10.jpg" onclick="switchCover('./covers/cover_10.jpg', this)" class="cover-thumb" title="Antique Saddle Leather" />
           <img src="./covers/cover_12.jpg" onclick="switchCover('./covers/cover_12.jpg', this)" class="cover-thumb" title="Dark Forest Emerald Gilded" />
           <img src="./covers/cover_01.jpg" onclick="switchCover('./covers/cover_01.jpg', this)" class="cover-thumb" title="Obsidian Star Map Grimoire" />
+          <img src="./covers/cover_02.jpg" onclick="switchCover('./covers/cover_02.jpg', this)" class="cover-thumb" title="Edition II" />
+          <img src="./covers/cover_03.jpg" onclick="switchCover('./covers/cover_03.jpg', this)" class="cover-thumb" title="Edition III" />
+          <img src="./covers/cover_05.jpg" onclick="switchCover('./covers/cover_05.jpg', this)" class="cover-thumb" title="Edition V" />
+          <img src="./covers/cover_07.jpg" onclick="switchCover('./covers/cover_07.jpg', this)" class="cover-thumb" title="Edition VII" />
           <img src="./covers/cover_08.jpg" onclick="switchCover('./covers/cover_08.jpg', this)" class="cover-thumb" title="Midnight Navy Variant" />
           <img src="./covers/cover_11.jpg" onclick="switchCover('./covers/cover_11.jpg', this)" class="cover-thumb" title="Cognac Leather Variant" />
         </div>
       </div>
 
+      <!-- Album Title, Signature Genre & Actions -->
       <div class="hero-content">
         <div>
-          <div class="album-kicker">O'SHIBBOLETH PRESENTS</div>
+          <div class="album-kicker">
+            <span>⚜</span>
+            <span>O'SHIBBOLETH PRESENTS</span>
+            <span>⚜</span>
+          </div>
           <h1 class="album-headline">AS ABOVE, SO BELOW</h1>
           <div class="album-subheadline">An Occult Songbook — Double LP in Six Volumes (30 Master Tracks)</div>
-          
+
           <div class="album-badges">
-            <span class="badge-pill">🎻 APPALACHIAN CLAWHAMMER</span>
-            <span class="badge-pill">💥 PAUL'S BOUTIQUE BOOM-BAP</span>
+            <span class="badge-pill featured-genre">✦ OLD-TIMEY SAMPLEDELIA</span>
+            <span class="badge-pill">🌙 OCCULT PORCH JAMS</span>
             <span class="badge-pill">📜 HISTORICAL LINER NOTES</span>
-            <span class="badge-pill">🧵 WHITMAN SAMPLER LYRICS</span>
-            <span class="badge-pill">🎨 12 COVER EDITIONS</span>
+            <span class="badge-pill">🧵 NEEDLEPOINT LYRIC SHEETS</span>
+            <span class="badge-pill">🎨 12 GRIMOIRE COVERS</span>
           </div>
 
           <p class="album-blurb">
-            A late-night country weirdcore expedition from an Appalachian holler to Pasadena, Cairo, Mortlake, Carcosa, and the Campo de' Fiori.
-            Old-time banjo chopped breaks meet JATO rocket fuel, Jack Parsons in Pasadena, Crowley’s winter in Hastings,
-            the Maria Orsic shortwave signal, and the Emerald Tablet closer.
+            Old-timey sampledelic porch jams steeped in ceremonial magick, dusty 78rpm crate-digging, and strange American &amp; European folklore.
+            Thirty tracks traveling from Jack Parsons in Pasadena and Aleister Crowley’s winter in Hastings to John Dee’s obsidian mirror,
+            the Voynich Manuscript, Maria Orsic’s shortwave signal, and the Emerald Tablet closer.
           </p>
+          <div class="alchemical-motto">“Quod est inferius est sicut quod est superius — that which is below corresponds to that which is above.”</div>
         </div>
 
-        <div style="display:flex; flex-wrap:wrap; gap:10px;">
-          <button onclick="openDownloadModal()" class="suite-nav-btn" style="background:linear-gradient(90deg, #FF6B00, #FFD700); color:#000; font-weight:800; border:none; padding:9px 16px; box-shadow:0 0 14px rgba(255,107,0,0.4);">
+        <div class="hero-actions">
+          <button onclick="openDownloadModal()" class="suite-nav-btn gold-cta-btn" style="padding:10px 18px; font-size:11px;">
             📦 DOWNLOAD FULL ALBUM (ZIP)
           </button>
-          <a href="./As%20Above,%20So%20Below%20An%20Occult%20Songbook.pdf" download class="suite-nav-btn" style="background:rgba(255,107,0,0.18); border-color:#FF6B00; color:#FFD700; font-weight:700; padding:8px 14px;">
-            📥 BOOKLET &amp; LYRICS (PDF)
+          <a href="./As%20Above,%20So%20Below%20An%20Occult%20Songbook.pdf" download class="suite-nav-btn" style="padding:9px 14px;">
+            📕 BOOKLET &amp; LYRICS (PDF)
           </a>
-          <button onclick="playRandomTrack()" class="suite-nav-btn" style="background:rgba(255,215,0,0.12); border-color:#FFD700; color:#FFD700;">
+          <button onclick="playRandomTrack()" class="suite-nav-btn">
             🎲 RANDOM TRACK
           </button>
-          <a href="https://buymeacoffee.com/magicstatic/" target="_blank" rel="noopener noreferrer" class="suite-nav-btn" style="color:#fbbf24;">
+          <a href="https://buymeacoffee.com/magicstatic/" target="_blank" rel="noopener noreferrer" class="suite-nav-btn" style="color:var(--gold-bright);">
             ☕ SUPPORT THE SOCIETY
           </a>
         </div>
@@ -950,16 +1217,16 @@
         <div class="now-playing-info">
           <div class="now-playing-label" id="player-track-label">SIDE A // TRACK 01 OF 30</div>
           <div class="now-playing-title" id="player-track-title">01. Babalon Working Blues</div>
-          <div class="now-playing-sub" id="player-track-sub">Jack Parsons & the JPL Moonchild · O'Shibboleth</div>
+          <div class="now-playing-sub" id="player-track-sub">Jack Parsons &amp; the JPL Moonchild · O'Shibboleth</div>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:flex-end;">
-          <button onclick="openCurrentFactCard()" class="action-btn" style="border-color:#FFD700; color:#FFD700;">
+          <button onclick="openCurrentFactCard()" class="action-btn" style="border-color:var(--gold-leaf); color:var(--gold-bright);">
             📜 LINER NOTES
           </button>
-          <button onclick="openCurrentLyrics()" class="action-btn" style="border-color:#00E5FF; color:#00E5FF;">
+          <button onclick="openCurrentLyrics()" class="action-btn" style="border-color:#c88f52; color:#f4dfb8;">
             🧵 LYRICS
           </button>
-          <a id="player-download-mp3" href="./30_master_tracks_mp3/01%20-%20Babalon%20Working%20Blues.mp3" download class="action-btn" style="border-color:#34D399; color:#34D399; text-decoration:none;" title="Download current track MP3">
+          <a id="player-download-mp3" href="./30_master_tracks_mp3/01%20-%20Babalon%20Working%20Blues.mp3" download class="action-btn" style="border-color:#779e70; color:#b7deb0;" title="Download current track MP3">
             ⬇ MP3
           </a>
         </div>
@@ -975,57 +1242,56 @@
       <!-- Controls -->
       <div class="transport-controls">
         <div class="transport-btn-group">
-          <button class="ctrl-btn" onclick="prevTrack()" title="Previous Track">⏮️ PREV</button>
+          <button class="ctrl-btn" onclick="prevTrack()" title="Previous Track">⏮ PREV</button>
           <button class="ctrl-btn ctrl-play-btn" id="play-pause-btn" onclick="togglePlayPause()">▶ PLAY</button>
-          <button class="ctrl-btn" onclick="nextTrack()" title="Next Track">⏭️ NEXT</button>
+          <button class="ctrl-btn" onclick="nextTrack()" title="Next Track">⏭ NEXT</button>
           <button class="ctrl-btn" id="loop-btn" onclick="toggleLoop()" title="Toggle Single Loop">🔁 LOOP</button>
         </div>
 
         <div class="transport-btn-group">
-          <!-- Volume slider -->
-          <span style="font-size:11px; color:#AAA;">🔊</span>
-          <input type="range" min="0" max="1" step="0.05" value="0.9" onchange="setVolume(this.value)" class="scrub-slider" style="width:80px;" />
-          <!-- B-Movie Radio Ad Trigger -->
-          <button class="ctrl-btn radio-ad-btn" onclick="playDriveInIntermissionAd()" title="Play a vintage 1950s/60s Drive-In Snack Bar & Movie Ad">
-            🍿 DRIVE-IN AD
+          <span style="font-size:12px; color:var(--gold-dim);">🔊</span>
+          <input type="range" min="0" max="1" step="0.05" value="0.9" onchange="setVolume(this.value)" class="scrub-slider" style="width:84px;" />
+          <button class="ctrl-btn radio-ad-btn" onclick="playDriveInIntermissionAd()" title="Play a vintage 1950s/60s Drive-In intermission spot">
+            🍿 INTERMISSION AD
           </button>
         </div>
       </div>
 
-      <!-- Hidden HTML5 Audio Element -->
       <audio id="main-audio"></audio>
     </section>
 
-    <!-- Volume Filter Pills -->
+    <!-- Six Volumes Chapter Filter Bar -->
     <div class="volume-filter-row">
       <button class="vol-btn active" onclick="filterVolume('all', this)">ALL 30 TRACKS</button>
-      <button class="vol-btn" onclick="filterVolume('Vol. I', this)">VOL. I: CALIFORNIA WORKING</button>
-      <button class="vol-btn" onclick="filterVolume('Vol. II', this)">VOL. II: NIGHTSIDE & DESERT</button>
-      <button class="vol-btn" onclick="filterVolume('Vol. III', this)">VOL. III: GOLDEN DAWN</button>
-      <button class="vol-btn" onclick="filterVolume('Vol. IV', this)">VOL. IV: THE SPHERES</button>
-      <button class="vol-btn" onclick="filterVolume('Vol. V', this)">VOL. V: SIGNAL FROM CARCOSA</button>
-      <button class="vol-btn" onclick="filterVolume('Vol. VI', this)">VOL. VI: THE MANUSCRIPTS</button>
+      <button class="vol-btn" onclick="filterVolume('Vol. I', this)">VOL. I · CALIFORNIA WORKING</button>
+      <button class="vol-btn" onclick="filterVolume('Vol. II', this)">VOL. II · NIGHTSIDE &amp; DESERT</button>
+      <button class="vol-btn" onclick="filterVolume('Vol. III', this)">VOL. III · GOLDEN DAWN</button>
+      <button class="vol-btn" onclick="filterVolume('Vol. IV', this)">VOL. IV · THE SPHERES</button>
+      <button class="vol-btn" onclick="filterVolume('Vol. V', this)">VOL. V · SIGNAL FROM CARCOSA</button>
+      <button class="vol-btn" onclick="filterVolume('Vol. VI', this)">VOL. VI · THE MANUSCRIPTS</button>
     </div>
 
-    <!-- Tracklist Grid -->
+    <!-- Tracklist Folio Grid -->
     <div class="tracklist-grid" id="tracklist-container">
-      <!-- Injected via JavaScript from window.AASB_TRACKS -->
+      <!-- Populated from window.AASB_TRACKS -->
     </div>
 
   </div>
 
-  <!-- Modal: Historical Liner Notes -->
+  <!-- Modal: Historical Liner Notes (Cloth-Sampler Framed) -->
   <div class="modal-overlay" id="fact-modal" onclick="if(event.target===this)closeModal('fact-modal')">
-    <div class="modal-dialog">
+    <div class="modal-dialog needlepoint-cloth">
       <button class="modal-close" onclick="closeModal('fact-modal')">✕</button>
-      
-      <div style="font-size:10px; font-family:'Syncopate',sans-serif; color:#00E5FF; letter-spacing:2px; margin-bottom:4px;" id="modal-fact-kicker">
-        LINER NOTES // HISTORICAL DOSSIER
+
+      <div class="sampler-x-border">× <span class="stitch-red">✚</span> × <span class="stitch-sage">✦</span> · LINER NOTES · <span class="stitch-sage">✦</span> × <span class="stitch-red">✚</span> ×</div>
+
+      <div style="font-size:10px; font-family:'Space Mono',monospace; color:var(--gold-leaf); letter-spacing:2px; margin-bottom:4px; text-align:center;" id="modal-fact-kicker">
+        SIDE A // TRACK 01 LINER NOTES
       </div>
-      <h2 style="font-family:'Cinzel',serif; font-size:22px; color:#FFD700; margin-bottom:4px;" id="modal-fact-title">
+      <h2 style="font-family:'Cinzel',serif; font-size:23px; color:var(--gold-bright); margin-bottom:4px; text-align:center;" id="modal-fact-title">
         01. Babalon Working Blues
       </h2>
-      <div style="font-size:11px; color:#94A3B8; font-style:italic; margin-bottom:12px;" id="modal-fact-subtitle">
+      <div style="font-size:13px; color:var(--ink-muted); font-style:italic; margin-bottom:14px; text-align:center;" id="modal-fact-subtitle">
         Pasadena, California, 1940s–1952
       </div>
 
@@ -1036,111 +1302,109 @@
       <div id="modal-fact-legend"></div>
 
       <div class="fact-section-title">Album Note</div>
-      <p style="font-size:12px; font-style:italic; color:#CBD5E1; padding:8px; background:rgba(255,255,255,0.03); border-left:3px solid #FF6B00; margin-top:4px;" id="modal-fact-teaser"></p>
+      <p style="font-size:14.5px; font-style:italic; color:#f2e7d2; padding:10px 14px; background:rgba(0,0,0,0.28); border-left:3px solid var(--crimson-wax); margin-top:4px;" id="modal-fact-teaser"></p>
     </div>
   </div>
 
-  <!-- Modal: Whitman Sampler Needlepoint Lyrics Sheet -->
+  <!-- Modal: Embroidered Cloth Needlepoint Lyric Sheet -->
   <div class="modal-overlay" id="lyrics-modal" onclick="if(event.target===this)closeModal('lyrics-modal')">
-    <div class="modal-dialog" style="max-width:700px;">
+    <div class="modal-dialog needlepoint-cloth" style="max-width:720px;">
       <button class="modal-close" onclick="closeModal('lyrics-modal')">✕</button>
 
-      <div class="sampler-x-border">× × × ✦ ❖ ✦ ✚ · WHITMAN SAMPLER LYRIC SHEET · ✚ ✦ ❖ ✦ ✚ × × ×</div>
-      
-      <h2 style="font-family:'Playfair Display',serif; font-size:24px; color:#FFD700; text-align:center; margin-bottom:4px;" id="modal-lyric-title">
+      <div class="sampler-x-border">× <span class="stitch-red">✚</span> × <span class="stitch-sage">❖</span> · EMBROIDERED LYRIC SHEET · <span class="stitch-sage">❖</span> × <span class="stitch-red">✚</span> ×</div>
+
+      <h2 style="font-family:'Cinzel',serif; font-size:24px; color:var(--gold-bright); text-align:center; margin-bottom:4px;" id="modal-lyric-title">
         01. Babalon Working Blues
       </h2>
-      <div style="text-align:center; font-size:11px; color:#AAA; font-style:italic; margin-bottom:12px;" id="modal-lyric-sub">
-        Old-time country rap, Paul's Boutique sampling aesthetic, banjo chopped breaks
+      <div style="text-align:center; font-size:13px; color:var(--ink-muted); font-style:italic; margin-bottom:12px;" id="modal-lyric-sub">
+        Old-timey sampledelia · Occult porch jams
       </div>
 
       <div style="text-align:center; margin-bottom:10px;">
-        <button onclick="downloadCurrentLyricTxt()" class="action-btn" style="border-color:#34D399; color:#34D399;">
+        <button onclick="downloadCurrentLyricTxt()" class="action-btn" style="border-color:#779e70; color:#b7deb0;">
           ⬇ Download Lyric Sheet (.txt)
         </button>
       </div>
 
       <div class="sampler-lyric-box">
-        <div class="sampler-lyrics-body" id="modal-lyric-body">
-          <!-- Lyrics content -->
-        </div>
+        <div class="sampler-lyrics-body" id="modal-lyric-body"></div>
       </div>
 
-      <div class="sampler-x-border">× × × ✦ ❖ ✦ ✚ · AS ABOVE, SO BELOW · ✚ ✦ ❖ ✦ ✚ × × ×</div>
+      <div class="sampler-x-border">× <span class="stitch-red">✚</span> × <span class="stitch-sage">❖</span> · AS ABOVE, SO BELOW · <span class="stitch-sage">❖</span> × <span class="stitch-red">✚</span> ×</div>
     </div>
   </div>
 
   <!-- Modal: Full Album Download Center -->
   <div class="modal-overlay" id="download-modal" onclick="if(event.target===this)closeModal('download-modal')">
-    <div class="modal-dialog" style="max-width:720px;">
+    <div class="modal-dialog" style="max-width:740px;">
       <button class="modal-close" onclick="closeModal('download-modal')">✕</button>
 
-      <div style="font-size:10px; font-family:'Syncopate',sans-serif; color:#00E5FF; letter-spacing:2px; margin-bottom:4px;">
+      <div style="font-size:10px; font-family:'Space Mono',monospace; color:var(--gold-leaf); letter-spacing:2px; margin-bottom:4px;">
         COLLECTORS' DIGITAL ARCHIVE // O'SHIBBOLETH
       </div>
-      <h2 style="font-family:'Cinzel',serif; font-size:24px; color:#FFD700; margin-bottom:6px;">
+      <h2 style="font-family:'Cinzel',serif; font-size:25px; color:var(--gold-bright); margin-bottom:6px;">
         Download As Above, So Below
       </h2>
-      <p style="font-size:12px; color:#CBD5E1; line-height:1.55; margin-bottom:16px;">
-        Grab the complete offline album package — all 30 master MP3 tracks, all 12 alternate cover art editions, full Whitman sampler lyric sheets (individual + complete songbook), and official historical liner notes (PDF, offline HTML booklet, and Markdown).
+      <p style="font-size:14.5px; color:#d7ccb6; line-height:1.58; margin-bottom:16px;">
+        Download the complete offline album package — all 30 master MP3 tracks, all 12 alternate antique grimoire covers (plus main cover), complete needlepoint-styled lyric sheets, and official historical liner notes (PDF, offline HTML booklet, and Markdown).
       </p>
 
       <!-- Progress Status Box -->
-      <div id="dl-progress-box" style="display:none; background:rgba(0,0,0,0.45); border:1px solid rgba(255,107,0,0.5); border-radius:8px; padding:12px 14px; margin-bottom:16px;">
+      <div id="dl-progress-box" style="display:none; background:rgba(0,0,0,0.45); border:1px solid var(--gold-leaf); border-radius:8px; padding:12px 14px; margin-bottom:16px;">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
-          <span id="dl-progress-text" style="font-size:11px; color:#FFD700; font-weight:700;">Preparing archive...</span>
-          <button onclick="cancelAlbumDownload()" class="action-btn" style="border-color:#F87171; color:#F87171; font-size:9px;">Cancel</button>
+          <span id="dl-progress-text" style="font-size:12px; font-family:'Space Mono',monospace; color:var(--gold-bright); font-weight:700;">Preparing archive...</span>
+          <button onclick="cancelAlbumDownload()" class="action-btn" style="border-color:#e06c58; color:#f29b8c; font-size:9px;">Cancel</button>
         </div>
         <div style="width:100%; height:8px; background:rgba(255,255,255,0.1); border-radius:999px; overflow:hidden;">
-          <div id="dl-progress-bar" style="width:0%; height:100%; background:linear-gradient(90deg, #FF6B00, #FFD700); transition:width 0.2s ease;"></div>
+          <div id="dl-progress-bar" style="width:0%; height:100%; background:linear-gradient(90deg, #b88940, #f0d08a); transition:width 0.2s ease;"></div>
         </div>
       </div>
 
       <!-- Primary Download Cards -->
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px; margin-bottom:18px;">
-        <div style="background:rgba(255,107,0,0.1); border:1.5px solid #FF6B00; border-radius:10px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(265px, 1fr)); gap:12px; margin-bottom:18px;">
+        <div style="background:rgba(216,175,100,0.09); border:1.5px solid var(--gold-leaf); border-radius:8px; padding:15px; display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
           <div>
-            <div style="font-family:'Cinzel',serif; font-size:16px; font-weight:800; color:#FFD700; margin-bottom:4px;">📦 Complete Album Pack</div>
-            <div style="font-size:11px; color:#CBD5E1; line-height:1.5;">
-              All <strong>30 Master MP3s</strong> (~232 MB) + all <strong>13 Cover Art JPGs</strong> + <strong>PDF &amp; Offline HTML Booklet</strong> + <strong>30 Lyric Sheets</strong> + <strong>Liner Notes</strong>.
+            <div style="font-family:'Cinzel',serif; font-size:16px; font-weight:800; color:var(--gold-bright); margin-bottom:5px;">📦 Complete Album Pack</div>
+            <div style="font-size:13.5px; color:#d7ccb6; line-height:1.5;">
+              All <strong>30 Master MP3s</strong> (~232 MB) + all <strong>13 Cover Art JPGs</strong> + <strong>61-Page PDF &amp; Offline HTML Booklet</strong> + <strong>30 Lyric Sheets</strong> + <strong>Liner Notes</strong>.
             </div>
           </div>
-          <button onclick="buildAndDownloadZip('full')" class="ctrl-btn ctrl-play-btn" style="width:100%; justify-content:center; font-size:12px;" id="btn-dl-full">
-            ⬇ DOWNLOAD COMPLETE ALBUM (.ZIP)
+          <button onclick="buildAndDownloadZip('full')" class="ctrl-btn ctrl-play-btn" style="width:100%; justify-content:center;" id="btn-dl-full">
+            ⬇ Download Complete Album (.ZIP)
           </button>
         </div>
 
-        <div style="background:rgba(0,229,255,0.08); border:1px solid rgba(0,229,255,0.4); border-radius:10px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+        <div style="background:rgba(169,59,42,0.12); border:1px solid rgba(216,175,100,0.4); border-radius:8px; padding:15px; display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
           <div>
-            <div style="font-family:'Cinzel',serif; font-size:16px; font-weight:800; color:#00E5FF; margin-bottom:4px;">🎨 Art, Lyrics &amp; Liner Notes Pack</div>
-            <div style="font-size:11px; color:#CBD5E1; line-height:1.5;">
-              Instant download (~4.5 MB): all <strong>13 Cover Art Editions</strong> + <strong>61-Page Master PDF</strong> + <strong>Offline HTML Booklet</strong> + <strong>All 30 Lyric Sheets</strong>.
+            <div style="font-family:'Cinzel',serif; font-size:16px; font-weight:800; color:#f4d59c; margin-bottom:5px;">🎨 Art, Lyrics &amp; Booklet Pack</div>
+            <div style="font-size:13.5px; color:#d7ccb6; line-height:1.5;">
+              Instant download (~4.5 MB): all <strong>13 Grimoire Cover Editions</strong> + <strong>61-Page Master PDF</strong> + <strong>Offline HTML Booklet</strong> + <strong>All 30 Lyric Sheets</strong>.
             </div>
           </div>
-          <button onclick="buildAndDownloadZip('companion')" class="ctrl-btn" style="width:100%; justify-content:center; border-color:#00E5FF; color:#00E5FF; font-weight:700;" id="btn-dl-companion">
-            ⬇ DOWNLOAD ART &amp; BOOKLET (.ZIP)
+          <button onclick="buildAndDownloadZip('companion')" class="ctrl-btn" style="width:100%; justify-content:center; border-color:var(--gold-bright); color:var(--gold-bright);" id="btn-dl-companion">
+            ⬇ Download Art &amp; Booklet (.ZIP)
           </button>
         </div>
       </div>
 
       <!-- Download by Volume -->
       <div class="fact-section-title">Download by Volume (MP3s + Covers + Lyrics + Liner Notes)</div>
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(195px, 1fr)); gap:8px; margin-bottom:18px;">
-        <button onclick="buildAndDownloadZip('Vol. I')" class="action-btn" style="justify-content:space-between; padding:8px 10px;"><span>Vol. I (Tracks 1–5)</span><span style="color:#FFD700;">⬇ ZIP</span></button>
-        <button onclick="buildAndDownloadZip('Vol. II')" class="action-btn" style="justify-content:space-between; padding:8px 10px;"><span>Vol. II (Tracks 6–9)</span><span style="color:#FFD700;">⬇ ZIP</span></button>
-        <button onclick="buildAndDownloadZip('Vol. III')" class="action-btn" style="justify-content:space-between; padding:8px 10px;"><span>Vol. III (Tracks 10–14)</span><span style="color:#FFD700;">⬇ ZIP</span></button>
-        <button onclick="buildAndDownloadZip('Vol. IV')" class="action-btn" style="justify-content:space-between; padding:8px 10px;"><span>Vol. IV (Tracks 15–18)</span><span style="color:#FFD700;">⬇ ZIP</span></button>
-        <button onclick="buildAndDownloadZip('Vol. V')" class="action-btn" style="justify-content:space-between; padding:8px 10px;"><span>Vol. V (Tracks 19–22)</span><span style="color:#FFD700;">⬇ ZIP</span></button>
-        <button onclick="buildAndDownloadZip('Vol. VI')" class="action-btn" style="justify-content:space-between; padding:8px 10px;"><span>Vol. VI (Tracks 23–30)</span><span style="color:#FFD700;">⬇ ZIP</span></button>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:8px; margin-bottom:18px;">
+        <button onclick="buildAndDownloadZip('Vol. I')" class="action-btn" style="justify-content:space-between; padding:8px 10px;"><span>Vol. I (Tracks 1–5)</span><span style="color:var(--gold-bright);">⬇ ZIP</span></button>
+        <button onclick="buildAndDownloadZip('Vol. II')" class="action-btn" style="justify-content:space-between; padding:8px 10px;"><span>Vol. II (Tracks 6–9)</span><span style="color:var(--gold-bright);">⬇ ZIP</span></button>
+        <button onclick="buildAndDownloadZip('Vol. III')" class="action-btn" style="justify-content:space-between; padding:8px 10px;"><span>Vol. III (Tracks 10–14)</span><span style="color:var(--gold-bright);">⬇ ZIP</span></button>
+        <button onclick="buildAndDownloadZip('Vol. IV')" class="action-btn" style="justify-content:space-between; padding:8px 10px;"><span>Vol. IV (Tracks 15–18)</span><span style="color:var(--gold-bright);">⬇ ZIP</span></button>
+        <button onclick="buildAndDownloadZip('Vol. V')" class="action-btn" style="justify-content:space-between; padding:8px 10px;"><span>Vol. V (Tracks 19–22)</span><span style="color:var(--gold-bright);">⬇ ZIP</span></button>
+        <button onclick="buildAndDownloadZip('Vol. VI')" class="action-btn" style="justify-content:space-between; padding:8px 10px;"><span>Vol. VI (Tracks 23–30)</span><span style="color:var(--gold-bright);">⬇ ZIP</span></button>
       </div>
 
       <!-- Direct Single-File Booklets -->
       <div class="fact-section-title">Direct Liner Notes &amp; Songbook Files</div>
       <div style="display:flex; flex-wrap:wrap; gap:8px;">
-        <a href="./As%20Above,%20So%20Below%20An%20Occult%20Songbook.pdf" download class="action-btn" style="text-decoration:none; border-color:#FFD700; color:#FFD700;">📕 Master Booklet (.PDF)</a>
-        <a href="./Album_Booklet.html" download="As_Above_So_Below_Album_Booklet.html" class="action-btn" style="text-decoration:none; border-color:#00E5FF; color:#00E5FF;">🌐 Offline Booklet (.HTML)</a>
-        <a href="./As%20Above,%20So%20Below%20An%20Occult%20Songbook.md" download class="action-btn" style="text-decoration:none;">📝 Liner Notes (.MD)</a>
-        <a href="./As%20Above%20So%20Below%20-%20An%20Occult%20Songbook.txt" download class="action-btn" style="text-decoration:none;">🧵 Complete Lyrics (.TXT)</a>
+        <a href="./As%20Above,%20So%20Below%20An%20Occult%20Songbook.pdf" download class="action-btn" style="border-color:var(--gold-leaf); color:var(--gold-bright);">📕 Master Booklet (.PDF)</a>
+        <a href="./Album_Booklet.html" download="As_Above_So_Below_Album_Booklet.html" class="action-btn">🌐 Offline Booklet (.HTML)</a>
+        <a href="./As%20Above,%20So%20Below%20An%20Occult%20Songbook.md" download class="action-btn">📝 Liner Notes (.MD)</a>
+        <a href="./As%20Above%20So%20Below%20-%20An%20Occult%20Songbook.txt" download class="action-btn">🧵 Complete Lyrics (.TXT)</a>
       </div>
     </div>
   </div>
@@ -1148,56 +1412,55 @@
   <!-- Sister Strangelet Suite Footer Links -->
   <footer class="suite-footer-strip">
     <div class="page-container" style="padding:0;">
-      <div style="font-family:'Bebas Neue',sans-serif; font-size:22px; color:#FF6B00; letter-spacing:2px; display:flex; align-items:center; gap:8px;">
-        <span>🎪</span>
+      <div style="font-family:'Cinzel',serif; font-size:20px; font-weight:700; color:var(--gold-bright); letter-spacing:2px; display:flex; align-items:center; gap:8px;">
+        <span>✦</span>
         <span>THE STRANGELET CREATIVE CONSTELLATION</span>
       </div>
-      <p style="font-size:11px; color:#888; margin-top:4px;">
-        Connected roadside attractions across the Mojave interdimensional outpost.
+      <p style="font-size:14px; color:var(--ink-muted); font-style:italic; margin-top:4px;">
+        Connected roadside attractions &amp; creative tools across the Interzone outpost.
       </p>
 
       <div class="suite-links-grid">
         <a href="https://interzone-drive-in.vercel.app/" target="_blank" rel="noopener noreferrer" class="suite-card-link">
-          <span style="font-size:12px; font-weight:700; color:#FF6B00;">🍿 Interzone Drive-In</span>
-          <span style="font-size:10px; color:#AAA;">Living 4-screen drive-in theater, desert glider & sideshow marquee.</span>
+          <span style="font-size:13px; font-family:'Cinzel',serif; font-weight:700; color:var(--gold-bright);">🍿 Interzone Drive-In</span>
+          <span style="font-size:13px; color:var(--ink-muted);">Living 4-screen drive-in theater, desert glider &amp; sideshow marquee.</span>
         </a>
         <a href="https://audioarc.pollinations.app/" target="_blank" rel="noopener noreferrer" class="suite-card-link">
-          <span style="font-size:12px; font-weight:700; color:#0284C7;">🎚️ AudioArc (Pollinations)</span>
-          <span style="font-size:10px; color:#AAA;">AI filmmaking studio, beat-snapping storyboards & production bibles.</span>
+          <span style="font-size:13px; font-family:'Cinzel',serif; font-weight:700; color:#8ecae6;">🎚️ AudioArc (Pollinations)</span>
+          <span style="font-size:13px; color:var(--ink-muted);">AI filmmaking studio, beat-snapping storyboards &amp; production bibles.</span>
         </a>
         <a href="https://perchance.org/thelsc" target="_blank" rel="noopener noreferrer" class="suite-card-link">
-          <span style="font-size:12px; font-weight:700; color:#C084FC;">⚛️ The Large Sonic Collider</span>
-          <span style="font-size:10px; color:#AAA;">1000+ particle prompt collider, 14-stage mastering & audio-to-MIDI.</span>
+          <span style="font-size:13px; font-family:'Cinzel',serif; font-weight:700; color:#c8a8f5;">⚛️ The Large Sonic Collider</span>
+          <span style="font-size:13px; color:var(--ink-muted);">1000+ particle prompt collider, 14-stage mastering &amp; audio-to-MIDI.</span>
         </a>
         <a href="https://perchance.org/the-wunderbar" target="_blank" rel="noopener noreferrer" class="suite-card-link">
-          <span style="font-size:12px; font-weight:700; color:#FBBF24;">⚡ The Wunderbar</span>
-          <span style="font-size:10px; color:#AAA;">In-browser movie suite, 4-way previz, karaoke videos & screenplay writer.</span>
+          <span style="font-size:13px; font-family:'Cinzel',serif; font-weight:700; color:#f4ce74;">⚡ The Wunderbar</span>
+          <span style="font-size:13px; color:var(--ink-muted);">In-browser movie suite, 4-way previz, karaoke videos &amp; screenplay writer.</span>
         </a>
         <a href="https://perchance.org/face-for-radio" target="_blank" rel="noopener noreferrer" class="suite-card-link">
-          <span style="font-size:12px; font-weight:700; color:#39FF14;">🎙️ Phase 4 Radio</span>
-          <span style="font-size:10px; color:#AAA;">Old-fashioned radio plays, audio dramas & multi-character voice studio.</span>
+          <span style="font-size:13px; font-family:'Cinzel',serif; font-weight:700; color:#96e088;">🎙️ Phase 4 Radio</span>
+          <span style="font-size:13px; color:var(--ink-muted);">Old-fashioned radio plays, audio dramas &amp; multi-character voice studio.</span>
         </a>
         <a href="https://perchance.org/strangelet-cine-sampler" target="_blank" rel="noopener noreferrer" class="suite-card-link">
-          <span style="font-size:12px; font-weight:700; color:#34D399;">📽️ Strangelet Cine-Sampler</span>
-          <span style="font-size:10px; color:#AAA;">Cinematographic shot library & lens reference deck v2.0.</span>
+          <span style="font-size:13px; font-family:'Cinzel',serif; font-weight:700; color:#8ad8bc;">📽️ Strangelet Cine-Sampler</span>
+          <span style="font-size:13px; color:var(--ink-muted);">Cinematographic shot library &amp; lens reference deck v2.0.</span>
         </a>
         <a href="https://github.com/lordgriefo/Strangelet-Lab/releases" target="_blank" rel="noopener noreferrer" class="suite-card-link">
-          <span style="font-size:12px; font-weight:700; color:#EAB308;">⚡ Strangelet Lab (DAW)</span>
-          <span style="font-size:10px; color:#AAA;">v2.5 Beta particle physics & sacred geometry desktop DAW.</span>
+          <span style="font-size:13px; font-family:'Cinzel',serif; font-weight:700; color:#e5c063;">⚡ Strangelet Lab (DAW)</span>
+          <span style="font-size:13px; color:var(--ink-muted);">v2.5 Beta particle physics &amp; sacred geometry desktop DAW.</span>
         </a>
         <a href="https://lordgriefo.github.io/strangelet-stitch/" target="_blank" rel="noopener noreferrer" class="suite-card-link">
-          <span style="font-size:12px; font-weight:700; color:#A855F7;">🪡 Strangelet Stitch</span>
-          <span style="font-size:10px; color:#AAA;">Living reel montage & beat-synced video stitcher.</span>
+          <span style="font-size:13px; font-family:'Cinzel',serif; font-weight:700; color:#c9a0dc;">🪡 Strangelet Stitch</span>
+          <span style="font-size:13px; color:var(--ink-muted);">Living reel montage &amp; beat-synced video stitcher.</span>
         </a>
       </div>
     </div>
   </footer>
 
-  <!-- Include JSZip (Self-Hosted) & Tracks Data -->
+  <!-- Self-Hosted JSZip & Tracks Data -->
   <script src="./jszip.min.js"></script>
   <script src="./tracksData.js"></script>
 
-  <!-- Player and UI Logic -->
   <script>
     const audio = document.getElementById('main-audio');
     const playPauseBtn = document.getElementById('play-pause-btn');
@@ -1210,24 +1473,8 @@
     let currentTrackIdx = 0;
     let isLooping = false;
     let currentFilter = 'all';
+    let activeLyricsTrackIdx = 0;
 
-    // Theme Toggle Logic
-    function toggleTheme() {
-      const isDriveIn = document.body.classList.contains('theme-drivein');
-      if (isDriveIn) {
-        document.body.classList.remove('theme-drivein');
-        document.body.classList.add('theme-sampler');
-        document.getElementById('theme-icon').textContent = '🍿';
-        document.getElementById('theme-label').textContent = 'DRIVE-IN NEON';
-      } else {
-        document.body.classList.remove('theme-sampler');
-        document.body.classList.add('theme-drivein');
-        document.getElementById('theme-icon').textContent = '🧵';
-        document.getElementById('theme-label').textContent = 'WHITMAN SAMPLER';
-      }
-    }
-
-    // Format Seconds to MM:SS
     function formatTime(sec) {
       if (!sec || isNaN(sec)) return '0:00';
       const m = Math.floor(sec / 60);
@@ -1235,7 +1482,6 @@
       return `${m}:${s < 10 ? '0' : ''}${s}`;
     }
 
-    // Render Tracklist Grid
     function renderTracklist() {
       if (!window.AASB_TRACKS || !window.AASB_TRACKS.length) return;
       tracklistContainer.innerHTML = '';
@@ -1251,7 +1497,6 @@
         const card = document.createElement('div');
         card.className = `track-card ${isCur ? 'active' : ''}`;
         card.onclick = (e) => {
-          // If clicked on buttons inside, don't trigger play
           if (e.target.closest('.action-btn')) return;
           playTrack(globalIdx);
         };
@@ -1269,11 +1514,11 @@
             <div class="track-teaser">"${t.oneLineTeaser || t.eraPlace}"</div>
           </div>
           <div class="track-actions">
-            <span style="font-size:10px; color:#888;">${t.side}</span>
+            <span class="side-tag">${t.side}</span>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
               <button class="action-btn" onclick="openFactCard(${globalIdx})">📜 Notes</button>
               <button class="action-btn" onclick="openLyrics(${globalIdx})">🧵 Lyrics</button>
-              <a class="action-btn" href="${t.audioSrc}" download="${t.file}" onclick="event.stopPropagation()" style="text-decoration:none; color:#34D399; border-color:rgba(52,211,153,0.35);" title="Download ${t.file}">⬇ MP3</a>
+              <a class="action-btn" href="${t.audioSrc}" download="${t.file}" onclick="event.stopPropagation()" style="color:#b7deb0; border-color:rgba(119,158,112,0.45);" title="Download ${t.file}">⬇ MP3</a>
             </div>
           </div>
         `;
@@ -1281,7 +1526,6 @@
       });
     }
 
-    // Filter Volumes
     function filterVolume(vol, btn) {
       currentFilter = vol;
       document.querySelectorAll('.vol-btn').forEach(b => b.classList.remove('active'));
@@ -1289,7 +1533,6 @@
       renderTracklist();
     }
 
-    // Load & Play Track
     function playTrack(idx) {
       if (!window.AASB_TRACKS || idx < 0 || idx >= window.AASB_TRACKS.length) return;
       currentTrackIdx = idx;
@@ -1338,8 +1581,8 @@
     function toggleLoop() {
       isLooping = !isLooping;
       audio.loop = isLooping;
-      loopBtn.style.color = isLooping ? '#FFD700' : '#FFF';
-      loopBtn.style.borderColor = isLooping ? '#FFD700' : 'rgba(255,255,255,0.2)';
+      loopBtn.style.color = isLooping ? '#f0d08a' : '';
+      loopBtn.style.borderColor = isLooping ? '#f0d08a' : '';
     }
 
     function seekAudio(val) {
@@ -1363,7 +1606,6 @@
       }
     }
 
-    // Audio Event Listeners
     audio.addEventListener('timeupdate', () => {
       if (audio.duration) {
         const pct = (audio.currentTime / audio.duration) * 100;
@@ -1374,12 +1616,9 @@
     });
 
     audio.addEventListener('ended', () => {
-      if (!isLooping) {
-        nextTrack();
-      }
+      if (!isLooping) nextTrack();
     });
 
-    // Drive-In Intermission Ad Player
     const ads = [
       'ad_radioactive_01_snack_bar.mp3',
       'ad_radioactive_02_hotrod_shock.mp3',
@@ -1396,13 +1635,12 @@
       audio.src = `./vintage_ads/${randAd}`;
       audio.play().then(() => {
         playPauseBtn.textContent = '⏸ PAUSE';
-        document.getElementById('player-track-label').textContent = '📻 99.3 FM DRIVE-IN INTERMISSION';
-        document.getElementById('player-track-title').textContent = '🍿 Vintage Radioactive Snack Bar Ad';
-        document.getElementById('player-track-sub').textContent = 'Mojave Outpost Radio Broadcast';
+        document.getElementById('player-track-label').textContent = 'INTERMISSION SPOT';
+        document.getElementById('player-track-title').textContent = '🍿 Vintage Drive-In Intermission';
+        document.getElementById('player-track-sub').textContent = 'Interzone Drive-In Snack Bar Archive';
       });
     }
 
-    // Liner Notes Modal
     function openFactCard(idx) {
       const t = window.AASB_TRACKS[idx];
       if (!t) return;
@@ -1445,15 +1683,13 @@
       openFactCard(currentTrackIdx);
     }
 
-    // Lyrics Modal
-    let activeLyricsTrackIdx = 0;
     function openLyrics(idx) {
       const t = window.AASB_TRACKS[idx];
       if (!t) return;
       activeLyricsTrackIdx = idx;
 
       document.getElementById('modal-lyric-title').textContent = `${t.numStr}. ${t.title}`;
-      document.getElementById('modal-lyric-sub').textContent = t.musicalStyle || `${t.subtitle || ''} · ${t.artist}`;
+      document.getElementById('modal-lyric-sub').textContent = `${t.subtitle || 'Old-Timey Sampledelia'} · ${t.eraPlace || t.artist}`;
       document.getElementById('modal-lyric-body').textContent = t.lyrics;
 
       document.getElementById('lyrics-modal').classList.add('open');
@@ -1511,9 +1747,7 @@
         alert('ZIP bundler failed to load. Please refresh the page and try again.');
         return;
       }
-      if (activeZipAbort) {
-        activeZipAbort.abort();
-      }
+      if (activeZipAbort) activeZipAbort.abort();
       const controller = new AbortController();
       activeZipAbort = controller;
 
@@ -1540,7 +1774,6 @@
         const totalSteps = ALL_COVERS.length + 4 + (includeAudio ? selectedTracks.length : 0);
         let completed = 0;
 
-        // 1. Add Liner Notes, PDF Booklet, Offline HTML Booklet & Complete Lyrics
         const docs = [
           { url: './As%20Above,%20So%20Below%20An%20Occult%20Songbook.pdf', name: 'As Above, So Below - Master Booklet & Lyrics.pdf' },
           { url: './Album_Booklet.html', name: 'Album_Booklet.html' },
@@ -1552,16 +1785,13 @@
           setProgress((completed / totalSteps) * 85, `Packing ${d.name}...`);
           try {
             const resp = await fetch(d.url, { signal: controller.signal });
-            if (resp.ok) {
-              zip.file(d.name, await resp.arrayBuffer(), { compression: 'STORE' });
-            }
+            if (resp.ok) zip.file(d.name, await resp.arrayBuffer(), { compression: 'STORE' });
           } catch (e) {
             if (e.name === 'AbortError') return;
           }
           completed++;
         }
 
-        // 2. Add Individual Per-Track Lyric Sheets
         const lyricsFolder = zip.folder('lyrics');
         for (const t of selectedTracks) {
           const safeTitle = t.title.replace(/[<>:"/\\|?*]/g, '');
@@ -1577,23 +1807,19 @@
           lyricsFolder.file(`${t.numStr} - ${safeTitle}.txt`, lyricTxt);
         }
 
-        // 3. Add All 13 Cover Art Editions
         for (let i = 0; i < ALL_COVERS.length; i++) {
           if (controller.signal.aborted) return;
           const cov = ALL_COVERS[i];
           setProgress((completed / totalSteps) * 85, `Packing cover art ${i + 1} of ${ALL_COVERS.length}...`);
           try {
             const resp = await fetch(cov.path, { signal: controller.signal });
-            if (resp.ok) {
-              zip.file(cov.zipName, await resp.arrayBuffer(), { compression: 'STORE' });
-            }
+            if (resp.ok) zip.file(cov.zipName, await resp.arrayBuffer(), { compression: 'STORE' });
           } catch (e) {
             if (e.name === 'AbortError') return;
           }
           completed++;
         }
 
-        // 4. Add Master MP3 Tracks (STORE compression = instant & low memory!)
         if (includeAudio) {
           const audioFolder = zip.folder('tracks_mp3');
           for (let i = 0; i < selectedTracks.length; i++) {
@@ -1602,21 +1828,19 @@
             setProgress((completed / totalSteps) * 85, `Fetching MP3 ${i + 1} of ${selectedTracks.length}: ${t.title}...`);
             const resp = await fetch(t.audioSrc, { signal: controller.signal });
             if (!resp.ok) throw new Error(`Could not fetch track ${t.numStr}: ${t.file}`);
-            const buf = await resp.arrayBuffer();
-            audioFolder.file(t.file, buf, { compression: 'STORE' });
+            audioFolder.file(t.file, await resp.arrayBuffer(), { compression: 'STORE' });
             completed++;
           }
         }
 
-        // 5. Add clean README inside the ZIP
         zip.file('README.txt', [
           "AS ABOVE, SO BELOW: AN OCCULT SONGBOOK",
-          "By O'Shibboleth — Double LP in Six Volumes (30 Master Tracks)",
+          "By O'Shibboleth — Old-Timey Sampledelia & Occult Porch Jams (30 Master Tracks)",
           "============================================================",
           "",
           "Included in this archive:",
           includeAudio ? `- tracks_mp3/ (${selectedTracks.length} master MP3 tracks)` : '- (Art, Lyrics & Liner Notes Companion Edition)',
-          '- cover.jpg + covers/ (13 high-resolution cover art editions)',
+          '- cover.jpg + covers/ (13 high-resolution grimoire cover editions)',
           '- As Above, So Below - Master Booklet & Lyrics.pdf (61-page printable booklet)',
           '- Album_Booklet.html (open offline in any web browser)',
           '- Liner_Notes.md & Complete_Lyrics_Songbook.txt',
@@ -1663,7 +1887,6 @@
       document.getElementById(id).classList.remove('open');
     }
 
-    // Close on Escape Key
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeModal('fact-modal');
@@ -1672,7 +1895,6 @@
       }
     });
 
-    // Cover Switcher & Lightbox
     function switchCover(src, el) {
       document.getElementById('hero-cover-img').src = src;
       document.querySelectorAll('.cover-thumb').forEach(t => t.classList.remove('active'));
@@ -1684,11 +1906,13 @@
       window.open(src, '_blank');
     }
 
-    // Initialize
     window.addEventListener('DOMContentLoaded', () => {
       renderTracklist();
       if (window.AASB_TRACKS && window.AASB_TRACKS.length) {
         updatePlayerDisplay(window.AASB_TRACKS[0]);
+      }
+      if (window.location.hash === '#download') {
+        openDownloadModal();
       }
     });
   </script>
